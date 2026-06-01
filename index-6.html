@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Kandaloğlu İnşaat</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+[data-theme="dark"]{--bg:#080704;--bg-card:#131008;--bg-input:#0A0906;--gold:#C9A84C;--gold-light:#E8C96A;--gold-dim:#8B6914;--gold-glow:rgba(201,168,76,0.22);--border:rgba(201,168,76,0.15);--border-hi:rgba(201,168,76,0.42);--text:#EDD98A;--text-dim:#8B7A50;--text-muted:#3A3020;--grn:#6DBF7E;--red:#E8614F;--org:#E8A84F;--hdr:rgba(8,7,4,0.98);}
+[data-theme="light"]{--bg:#F4EFE4;--bg-card:#FFFFFF;--bg-input:#FAF7F0;--gold:#8B6914;--gold-light:#A07820;--gold-dim:#C9A84C;--gold-glow:rgba(139,105,20,0.18);--border:rgba(139,105,20,0.2);--border-hi:rgba(139,105,20,0.5);--text:#2A1F08;--text-dim:#6B5528;--text-muted:#C5B080;--grn:#2E7D4F;--red:#C0392B;--org:#D4750A;--hdr:rgba(244,239,228,0.97);}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;font-size:14px;min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s;}
+[data-theme="dark"] body::before{content:'';position:fixed;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(201,168,76,0.013) 60px,rgba(201,168,76,0.013) 61px),repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(201,168,76,0.013) 60px,rgba(201,168,76,0.013) 61px);pointer-events:none;z-index:0;}
+.hdr{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--hdr);border-bottom:1px solid var(--border);padding:9px 14px 0;backdrop-filter:blur(24px);}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:9px;border-bottom:1px solid var(--border);}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo-wrap{width:44px;height:44px;flex-shrink:0;}
+.logo-wrap svg{width:100%;height:100%;}
+.brand-main{font-family:'Cinzel',serif;font-size:15px;font-weight:900;color:var(--gold);letter-spacing:2px;line-height:1;}
+.brand-sub{font-family:'Cinzel',serif;font-size:7px;color:var(--text-dim);letter-spacing:4px;margin-top:3px;}
+.hdr-right{display:flex;align-items:center;gap:8px;}
+.hdr-date{font-family:'Cinzel',serif;font-size:7.5px;color:var(--text-dim);letter-spacing:1.5px;text-align:right;line-height:1.6;}
+.theme-btn{background:none;border:1px solid var(--border);border-radius:20px;padding:4px 9px;font-family:'Cinzel',serif;font-size:7.5px;color:var(--text-dim);cursor:pointer;transition:all .2s;letter-spacing:1px;white-space:nowrap;}
+.theme-btn:hover{border-color:var(--gold);color:var(--gold);}
+.nav{display:flex;gap:0;margin-top:7px;overflow-x:auto;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.nt{flex-shrink:0;padding:7px 10px;font-family:'Cinzel',serif;font-size:7px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);background:transparent;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nt.on{color:var(--gold);border-bottom-color:var(--gold);}
+.main{padding-top:118px;padding-bottom:50px;position:relative;z-index:1;}
+.pg{display:none;animation:fi .2s ease;}.pg.on{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.itabs{display:flex;gap:2px;padding:0 14px;margin-bottom:10px;flex-wrap:wrap;}
+.it{flex:1;min-width:55px;padding:7px 4px;font-family:'Cinzel',serif;font-size:7px;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);background:var(--bg-card);border:1px solid var(--border);border-radius:4px;cursor:pointer;transition:all .18s;text-align:center;}
+.it.on{background:rgba(201,168,76,.1);border-color:var(--gold);color:var(--gold);}
+.ip{display:none;}.ip.on{display:block;animation:fi .2s ease;}
+.sh{padding:14px 14px 9px;display:flex;align-items:center;gap:10px;}
+.st{font-family:'Cinzel',serif;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:3px;text-transform:uppercase;white-space:nowrap;}
+.sl{flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent);}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;margin:0 14px 10px;overflow:hidden;transition:background .3s;}
+.ch{padding:11px 14px;background:linear-gradient(90deg,rgba(201,168,76,.07),transparent);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.ct{font-family:'Cinzel',serif;font-size:8.5px;font-weight:600;color:var(--gold);letter-spacing:2px;text-transform:uppercase;}
+.cb{padding:13px;}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px;}
+.stat{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:12px;position:relative;overflow:hidden;transition:background .3s;}
+.stat::after{content:'';position:absolute;top:0;left:0;width:2px;height:100%;background:linear-gradient(180deg,var(--gold),transparent);}
+.sl2{font-family:'Cinzel',serif;font-size:7px;letter-spacing:1.5px;color:var(--text-dim);text-transform:uppercase;margin-bottom:4px;}
+.sv{font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:var(--gold);line-height:1;}
+.sv.p{color:var(--grn);}.sv.n{color:var(--red);}
+.ss{font-size:9px;color:var(--text-dim);margin-top:2px;font-family:'Crimson Pro',serif;font-style:italic;}
+.fg{margin-bottom:11px;}
+.fl{display:block;font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:1.8px;color:var(--text-dim);text-transform:uppercase;margin-bottom:4px;}
+.fi{width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:4px;padding:9px 11px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:500;outline:none;transition:border-color .18s,box-shadow .18s;-webkit-appearance:none;}
+.fi:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-glow);}
+.fi::placeholder{color:var(--text-muted);font-style:italic;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+select.fi{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23C9A84C' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px;}
+textarea.fi{resize:none;line-height:1.5;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 15px;font-family:'Cinzel',serif;font-size:8px;font-weight:600;letter-spacing:2px;text-transform:uppercase;border-radius:4px;border:none;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.bp{background:linear-gradient(135deg,#7A5C1E,var(--gold),var(--gold-light));color:#08070A;box-shadow:0 3px 12px rgba(201,168,76,.28);}
+.bp:active{transform:scale(.97);}
+.bo{background:transparent;border:1px solid var(--border-hi);color:var(--gold);}
+.bo:hover{background:rgba(201,168,76,.07);}
+.bd{background:transparent;border:1px solid rgba(232,97,79,.32);color:var(--red);font-size:7.5px;padding:5px 9px;}
+.bsm{padding:6px 11px;font-size:7.5px;}.bbl{width:100%;}
+.kl{display:flex;flex-direction:column;gap:7px;}
+.km{background:var(--bg-input);border:1px solid var(--border);border-radius:4px;padding:10px;animation:fi .2s ease;}
+.kmh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.kmn{font-family:'Cinzel',serif;font-size:8px;color:var(--gold);letter-spacing:1.5px;}
+.kmt{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;color:var(--gold-light);}
+.kmr{display:grid;grid-template-columns:1fr 18px 1fr;gap:5px;align-items:center;}
+.ki{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:7px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:500;outline:none;width:100%;text-align:center;-webkit-appearance:none;}
+.ki:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-glow);}
+.ku{font-size:8px;color:var(--text-dim);text-align:center;margin-top:2px;font-family:'Crimson Pro',serif;font-style:italic;}
+.kcat{font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:2px;color:var(--gold-dim);margin:10px 0 5px;text-transform:uppercase;}
+.rb{background:linear-gradient(135deg,rgba(201,168,76,.05),rgba(201,168,76,.01));border:1px solid var(--border-hi);border-radius:8px;padding:13px;margin:0 14px 10px;}
+.rr{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);}
+.rr:last-child{border-bottom:none;}
+.rr.rt{background:rgba(201,168,76,.08);margin:0 -13px -13px;padding:12px 13px;border-bottom:none;border-top:1px solid var(--border-hi);}
+.rk{font-family:'Cinzel',serif;font-size:8px;letter-spacing:1.5px;color:var(--text-dim);text-transform:uppercase;}
+.rv{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:var(--text);}
+.rv.g{color:var(--gold);}.rv.gr{color:var(--grn);}.rv.re{color:var(--red);}.rv.lg{font-size:19px;color:var(--gold-light);font-family:'Cinzel',serif;}
+.rmtr{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:13px;margin:0 14px 10px;}
+.rmt{font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;color:var(--text-dim);margin-bottom:9px;text-transform:uppercase;}
+.rbg{height:7px;background:var(--bg-input);border-radius:4px;overflow:hidden;}
+.rbf{height:100%;border-radius:4px;transition:width .7s cubic-bezier(.4,0,.2,1);}
+.rbf.lo{background:linear-gradient(90deg,#4B8A5C,var(--grn));}.rbf.mi{background:linear-gradient(90deg,#C47A3B,var(--org));}.rbf.hi{background:linear-gradient(90deg,#C44B3B,var(--red));}
+.rbdg{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap;}
+.rdg{padding:3px 9px;border-radius:12px;font-family:'Cinzel',serif;font-size:7px;letter-spacing:1px;font-weight:600;}
+.rdg.s{background:rgba(75,138,92,.18);border:1px solid rgba(109,191,126,.35);color:var(--grn);}
+.rdg.w{background:rgba(196,122,59,.18);border:1px solid rgba(232,168,79,.35);color:var(--org);}
+.rdg.d{background:rgba(196,75,59,.18);border:1px solid rgba(232,97,79,.35);color:var(--red);}
+.scg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:0 14px 10px;}
+.sc{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:11px;text-align:center;}
+.scl{font-family:'Cinzel',serif;font-size:7px;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase;margin-bottom:5px;}
+.scv{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;}
+.scv.p{color:var(--grn);}.scv.n{color:var(--red);}
+.arg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 14px 10px;}
+.ar{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:11px;}
+.arl{font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:1.5px;color:var(--text-dim);text-transform:uppercase;margin-bottom:4px;}
+.arv{font-family:'Rajdhani',sans-serif;font-size:17px;font-weight:700;color:var(--gold-light);}
+.aru{font-size:9px;color:var(--text-dim);font-family:'Crimson Pro',serif;font-style:italic;}
+.hsc{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;margin:0 14px 9px;overflow:hidden;}
+.hsh{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;background:rgba(201,168,76,.04);border-bottom:1px solid var(--border);}
+.hsnm{font-family:'Cinzel',serif;font-size:10px;font-weight:600;color:var(--gold);letter-spacing:1.5px;}
+.hsdr{font-size:10px;color:var(--text-dim);font-family:'Crimson Pro',serif;font-style:italic;}
+.hsmg{display:grid;grid-template-columns:1fr 1fr 1fr;}
+.hsmc{padding:9px 8px;text-align:center;border-right:1px solid var(--border);}
+.hsmc:last-child{border-right:none;}
+.hsmv{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;}
+.hsmv.rc{color:var(--grn);}.hsmv.rm{color:var(--red);}.hsmv.to{color:var(--gold);}
+.hsmk{font-family:'Cinzel',serif;font-size:7px;color:var(--text-dim);letter-spacing:1px;margin-top:2px;text-transform:uppercase;}
+.hspw{padding:7px 13px 10px;border-top:1px solid var(--border);}
+.hspr{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;}
+.hspl{font-family:'Cinzel',serif;font-size:7px;letter-spacing:1px;color:var(--text-dim);}
+.hspp{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:600;color:var(--gold);}
+.hsbg{height:4px;background:var(--bg-input);border-radius:2px;overflow:hidden;}
+.hsbf{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold-dim),var(--gold));transition:width .5s ease;}
+.hkc{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;margin:0 14px 9px;overflow:hidden;}
+.hkh{display:flex;align-items:flex-start;justify-content:space-between;padding:10px 13px;background:rgba(201,168,76,.04);border-bottom:1px solid var(--border);}
+.hknm{font-family:'Cinzel',serif;font-size:10px;font-weight:600;color:var(--gold);letter-spacing:1.5px;}
+.hkmg{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;}
+.hkmc{padding:9px 8px;text-align:center;border-right:1px solid var(--border);}
+.hkmc:last-child{border-right:none;}
+.hkmv{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;}
+.hkmk{font-family:'Cinzel',serif;font-size:6.5px;color:var(--text-dim);letter-spacing:1px;margin-top:2px;text-transform:uppercase;}
+.rhc{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;margin:0 14px 9px;overflow:hidden;}
+.rhh{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border-bottom:1px solid var(--border);}
+.rh-steps{padding:10px 13px;display:flex;flex-direction:column;gap:7px;}
+.rh-step{display:flex;align-items:center;gap:9px;}
+.rh-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;border:2px solid var(--border);}
+.rh-dot.done{background:var(--grn);border-color:var(--grn);}
+.rh-dot.active{background:var(--org);border-color:var(--org);}
+.rh-dot.wait{background:transparent;border-color:var(--text-muted);}
+.rh-snm{font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:1px;}
+.stk{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;margin:0 14px 9px;overflow:hidden;}
+.stkh{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border-bottom:1px solid var(--border);}
+.stkmg{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;}
+.stkmc{padding:9px 8px;text-align:center;border-right:1px solid var(--border);}
+.stkmc:last-child{border-right:none;}
+.stkmv{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;}
+.stkmk{font-family:'Cinzel',serif;font-size:7px;color:var(--text-dim);letter-spacing:1px;margin-top:2px;text-transform:uppercase;}
+.pjc{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;margin:0 14px 10px;overflow:hidden;position:relative;}
+.pjc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.pjch{padding:12px 14px 10px;display:flex;align-items:flex-start;justify-content:space-between;}
+.pjnm{font-family:'Cinzel',serif;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:1.5px;}
+.pjlc{font-size:10px;color:var(--text-dim);margin-top:2px;font-family:'Crimson Pro',serif;font-style:italic;}
+.sbg{padding:3px 9px;border-radius:12px;font-family:'Cinzel',serif;font-size:7px;letter-spacing:1px;font-weight:600;flex-shrink:0;}
+.sbg.ac{background:rgba(75,138,92,.18);border:1px solid rgba(109,191,126,.3);color:var(--grn);}
+.sbg.pl{background:rgba(201,168,76,.12);border:1px solid var(--border-hi);color:var(--gold);}
+.sbg.dn{background:rgba(74,63,40,.25);border:1px solid var(--text-muted);color:var(--text-dim);}
+.pjmg{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--border);}
+.pjm{padding:10px;text-align:center;border-right:1px solid var(--border);}
+.pjm:last-child{border-right:none;}
+.pjmv{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;color:var(--gold-light);}
+.pjmk{font-family:'Cinzel',serif;font-size:7px;color:var(--text-dim);letter-spacing:1px;margin-top:2px;text-transform:uppercase;}
+.glc{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;margin:0 14px 9px;overflow:hidden;}
+.glh{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border-bottom:1px solid var(--border);}
+.glt{font-family:'Cinzel',serif;font-size:9px;font-weight:600;color:var(--gold);letter-spacing:2px;}
+.glb{padding:9px 13px;font-family:'Crimson Pro',serif;font-size:12px;color:var(--text-dim);font-style:italic;line-height:1.5;}
+.gl-tag{display:inline-block;padding:2px 8px;border-radius:12px;font-family:'Cinzel',serif;font-size:7px;letter-spacing:1px;margin-bottom:5px;}
+.gl-tag.yapi{background:rgba(75,138,92,.18);border:1px solid rgba(109,191,126,.3);color:var(--grn);}
+.gl-tag.sorun{background:rgba(196,75,59,.18);border:1px solid rgba(232,97,79,.3);color:var(--red);}
+.gl-tag.teslimat{background:rgba(201,168,76,.12);border:1px solid var(--border-hi);color:var(--gold);}
+.gl-tag.diger{background:rgba(74,63,40,.25);border:1px solid var(--text-muted);color:var(--text-dim);}
+.mhc{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;margin:0 14px 9px;overflow:hidden;}
+.mhh{padding:10px 13px;background:rgba(201,168,76,.04);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.mhnm{font-family:'Cinzel',serif;font-size:10px;font-weight:600;color:var(--gold);letter-spacing:1.5px;}
+.mhrl{font-size:10px;color:var(--text-dim);font-family:'Crimson Pro',serif;font-style:italic;}
+.mhbdg{padding:2px 8px;border-radius:12px;font-family:'Cinzel',serif;font-size:7px;letter-spacing:1px;font-weight:600;flex-shrink:0;}
+.mhbdg.mt{background:rgba(196,122,59,.18);border:1px solid rgba(232,168,79,.3);color:var(--org);}
+.mhbdg.mm{background:rgba(75,138,92,.18);border:1px solid rgba(109,191,126,.3);color:var(--grn);}
+.mhbdg.bel{background:rgba(201,168,76,.12);border:1px solid var(--border-hi);color:var(--gold);}
+.mhbdg.not{background:rgba(74,63,40,.25);border:1px solid var(--text-muted);color:var(--text-dim);}
+.mhinfo{display:grid;grid-template-columns:1fr 1fr;}
+.mhi{padding:8px 13px;border-right:1px solid var(--border);}
+.mhi:last-child,.mhi.full{border-right:none;}
+.mhi.full{grid-column:span 2;}
+.mhik{font-family:'Cinzel',serif;font-size:7px;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase;margin-bottom:2px;}
+.mhiv{font-size:12px;color:var(--text);font-weight:500;}
+.tkc{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;margin:0 14px 10px;overflow:hidden;transition:border-color .25s;}
+.tkc.tb{border-color:var(--gold);}.tkc.tx{border-color:rgba(232,97,79,.35);}
+.tkt{padding:11px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.tknm{font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:var(--gold);letter-spacing:1.5px;}
+.tkv{display:flex;align-items:center;font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:1px;padding:3px 9px;border-radius:12px;}
+.tkv.m{background:rgba(75,138,92,.14);border:1px solid rgba(109,191,126,.3);color:var(--grn);}
+.tkv.r{background:rgba(196,122,59,.14);border:1px solid rgba(232,168,79,.3);color:var(--org);}
+.tkv.z{background:rgba(196,75,59,.14);border:1px solid rgba(232,97,79,.3);color:var(--red);}
+.nc{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;margin:0 14px 9px;overflow:hidden;}
+.nch{display:flex;align-items:flex-start;justify-content:space-between;padding:10px 13px;border-bottom:1px solid var(--border);}
+.nct{font-family:'Cinzel',serif;font-size:9px;font-weight:600;letter-spacing:1.5px;}
+.ncd{font-family:'Crimson Pro',serif;font-size:11.5px;color:var(--text-dim);font-style:italic;padding:8px 13px;line-height:1.5;}
+.fp{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 12px;gap:10px;margin-bottom:7px;}
+.fpl{font-family:'Cinzel',serif;font-size:8px;letter-spacing:1.5px;color:var(--text-dim);text-transform:uppercase;margin-bottom:2px;}
+.fps{font-size:9.5px;color:var(--text-muted);font-family:'Crimson Pro',serif;font-style:italic;}
+.fpi{background:var(--bg-input);border:1px solid var(--border);border-radius:4px;padding:7px 9px;color:var(--text);font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:600;outline:none;width:105px;text-align:right;-webkit-appearance:none;}
+.fpi:focus{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-glow);}
+.yvc{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;margin:0 14px 10px;overflow:hidden;}
+.yvh{padding:12px 14px;background:rgba(201,168,76,.06);border-bottom:1px solid var(--border);font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;text-align:center;}
+.yvg{display:grid;grid-template-columns:1fr 1fr;}
+.yvs{padding:14px 12px;border-right:1px solid var(--border);}
+.yvs:last-child{border-right:none;}
+.yvst{font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:1.5px;color:var(--text-dim);text-transform:uppercase;margin-bottom:7px;text-align:center;}
+.yvv{font-family:'Cinzel',serif;font-size:17px;font-weight:700;text-align:center;margin-bottom:3px;}
+.yvv.g{color:var(--grn);}.yvv.r{color:var(--red);}.yvv.n{color:var(--gold);}
+.yvd{font-size:9.5px;color:var(--text-dim);text-align:center;font-family:'Crimson Pro',serif;font-style:italic;}
+.yvwin{padding:12px 14px;border-top:1px solid var(--border-hi);text-align:center;font-family:'Cinzel',serif;font-size:8.5px;letter-spacing:1.5px;}
+.kira-res{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 14px 10px;}
+.kr-cell{background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:12px;text-align:center;}
+.kr-cl{font-family:'Cinzel',serif;font-size:7px;letter-spacing:1.5px;color:var(--text-dim);text-transform:uppercase;margin-bottom:4px;}
+.kr-cv{font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;color:var(--gold-light);}
+.mov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;backdrop-filter:blur(5px);align-items:flex-end;}
+.mov.on{display:flex;}
+.modal{background:var(--bg-card);border:1px solid var(--border-hi);border-bottom:none;border-radius:16px 16px 0 0;width:100%;max-height:90vh;overflow-y:auto;padding-bottom:28px;animation:su .28s cubic-bezier(.4,0,.2,1);}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.mhndl{width:36px;height:4px;background:var(--text-muted);border-radius:2px;margin:11px auto 13px;}
+.mtl{font-family:'Cinzel',serif;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;text-align:center;margin-bottom:15px;text-transform:uppercase;}
+.mbd{padding:0 14px;}
+.toast{position:fixed;top:110px;left:50%;transform:translateX(-50%) translateY(-14px);background:var(--bg-card);border:1px solid var(--gold);border-radius:20px;padding:8px 18px;font-family:'Cinzel',serif;font-size:8px;letter-spacing:1.5px;color:var(--gold);z-index:300;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;box-shadow:0 5px 24px rgba(0,0,0,.5),0 0 12px var(--gold-glow);}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+.inf{background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.18);border-radius:4px;padding:9px 12px;margin:0 14px 10px;font-family:'Crimson Pro',serif;font-size:12px;font-style:italic;color:var(--text-dim);line-height:1.6;}
+.empty{text-align:center;padding:28px 20px;}
+.ei{font-size:28px;margin-bottom:9px;opacity:.3;}
+.empty p{font-family:'Crimson Pro',serif;font-size:12px;font-style:italic;color:var(--text-dim);}
+.mt8{margin-top:8px;}
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:2px;}
+</style>
+<meta name="theme-color" content="#080704">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kandaloğlu">
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="brand">
+      <div class="logo-wrap">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 2 L38 10 L46 24 L38 38 L24 46 L10 38 L2 24 L10 10 Z" stroke="#C9A84C" stroke-width="0.5" fill="none" opacity="0.25"/>
+          <path d="M24 6 L35 13 L42 24 L35 35 L24 42 L13 35 L6 24 L13 13 Z" stroke="#C9A84C" stroke-width="0.7" fill="rgba(201,168,76,0.03)"/>
+          <path d="M24 11 L32 16.5 L37 24 L32 31.5 L24 37 L16 31.5 L11 24 L16 16.5 Z" stroke="#C9A84C" stroke-width="1.2" fill="rgba(201,168,76,0.05)"/>
+          <path d="M24 14 L26 20 L32 19 L28 24 L32 29 L26 28 L24 34 L22 28 L16 29 L20 24 L16 19 L22 20 Z" stroke="#C9A84C" stroke-width="0.5" fill="rgba(201,168,76,0.06)" opacity="0.5"/>
+          <line x1="20" y1="18" x2="20" y2="30" stroke="#C9A84C" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="20" y1="24" x2="28" y2="18" stroke="#C9A84C" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="20" y1="24" x2="28" y2="30" stroke="#C9A84C" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="24" cy="2" r="1.2" fill="#C9A84C" opacity="0.6"/>
+          <circle cx="24" cy="46" r="1.2" fill="#C9A84C" opacity="0.6"/>
+          <circle cx="2" cy="24" r="1.2" fill="#C9A84C" opacity="0.6"/>
+          <circle cx="46" cy="24" r="1.2" fill="#C9A84C" opacity="0.6"/>
+        </svg>
+      </div>
+      <div><div class="brand-main">Kandaloğlu</div><div class="brand-sub">İnşaat · Analiz Sistemi</div></div>
+    </div>
+    <div class="hdr-right">
+      <div class="hdr-date" id="hDate"></div>
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☀ Aydınlık</button>
+    </div>
+  </div>
+  <nav class="nav">
+    <button class="nt on" onclick="go('dash')">Panel</button>
+    <button class="nt" onclick="go('arsa')">Arsa</button>
+    <button class="nt" onclick="go('maliyet')">Maliyet</button>
+    <button class="nt" onclick="go('teklif')">Teklif</button>
+    <button class="nt" onclick="go('donusum')">Dönüşüm</button>
+    <button class="nt" onclick="go('hakodeme')">Hakediş</button>
+    <button class="nt" onclick="go('ruhsat')">Ruhsat</button>
+    <button class="nt" onclick="go('stok')">Stok</button>
+    <button class="nt" onclick="go('projeler')">Projeler</button>
+    <button class="nt" onclick="go('gunluk')">Günlük</button>
+    <button class="nt" onclick="go('muhatap')">Rehber</button>
+    <button class="nt" onclick="go('fiyat')">Fiyatlar</button>
+    <button class="nt" onclick="go('yatirim')">Yatırım</button>
+    <button class="nt" onclick="go('kira')">Kira</button>
+    <button class="nt" onclick="go('doviz')">Döviz</button>
+    <button class="nt" onclick="go('tapu')">Tapu</button>
+    <button class="nt" onclick="go('vergi')">Vergi</button>
+    <button class="nt" onclick="go('musteri')">Alıcı</button>
+    <button class="nt" onclick="go('hatir')">Alarm</button>
+    <button class="nt" onclick="go('yedek')">Yedek</button>
+    <button class="nt" onclick="go('notlar')">Notlar</button>
+    <button class="nt" onclick="go('rapor')">Rapor</button>
+  </nav>
+</header>
+<main class="main">
+<div id="pg-dash" class="pg on">
+  <div class="sh"><span class="st">Genel Tablo</span><div class="sl"></div></div>
+  <div class="sg">
+    <div class="stat"><div class="sl2">Toplam Maliyet</div><div class="sv" id="d-mal">₺0</div><div class="ss">Hesaplanan</div></div>
+    <div class="stat"><div class="sl2">Net Kâr</div><div class="sv p" id="d-kar">₺0</div><div class="ss">Tahmini</div></div>
+    <div class="stat"><div class="sl2">m² Maliyeti</div><div class="sv" id="d-m2">₺0</div><div class="ss">İnşaat m²</div></div>
+    <div class="stat"><div class="sl2">Kâr Marjı</div><div class="sv" id="d-marj">%0</div><div class="ss">Ortalama</div></div>
+  </div>
+  <div style="height:8px"></div>
+  <div class="sg">
+    <div class="stat"><div class="sl2">Hak Sahibi</div><div class="sv" id="d-hs">0</div><div class="ss">Kayıtlı</div></div>
+    <div class="stat"><div class="sl2">Kalan Borç</div><div class="sv n" id="d-kal">₺0</div><div class="ss">Dönüşüm</div></div>
+    <div class="stat"><div class="sl2">Hakediş Kalan</div><div class="sv n" id="d-hk">₺0</div><div class="ss">Ödenmemiş</div></div>
+    <div class="stat"><div class="sl2">Aktif Proje</div><div class="sv" id="d-prj">0</div><div class="ss">Takipte</div></div>
+  </div>
+  <div style="height:8px"></div>
+  <div class="sg">
+    <div class="stat"><div class="sl2">Stok Kalemi</div><div class="sv" id="d-stk">0</div><div class="ss">Takipte</div></div>
+    <div class="stat"><div class="sl2">Muhatap</div><div class="sv" id="d-muh">0</div><div class="ss">Rehberde</div></div>
+    <div class="stat"><div class="sl2">Günlük Kayıt</div><div class="sv" id="d-gl">0</div><div class="ss">Toplam</div></div>
+    <div class="stat"><div class="sl2">Ruhsat Adım</div><div class="sv" id="d-rh" style="font-size:11px;">—</div><div class="ss">Aktif aşama</div></div>
+  </div>
+  <div style="height:10px"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px;">
+    <button class="btn bp" onclick="go('maliyet')">+ Maliyet</button>
+    <button class="btn bo" onclick="go('teklif')">+ Teklif</button>
+    <button class="btn bo" onclick="go('hakodeme')">Hakediş</button>
+    <button class="btn bo" onclick="go('ruhsat')">Ruhsat</button>
+    <button class="btn bo" onclick="go('stok')">Stok Gir</button>
+    <button class="btn bo" onclick="go('gunluk')">Günlük Kayıt</button>
+  </div>
+</div>
+<div id="pg-arsa" class="pg">
+  <div class="sh"><span class="st">Arsa Analizi</span><div class="sl"></div></div>
+  <div class="card"><div class="ch"><span class="ct">Parsel & İmar</span></div><div class="cb">
+    <div class="fr"><div class="fg"><label class="fl">Ada / Parsel</label><input type="text" class="fi" id="a-ada" placeholder="123 / 45"></div>
+    <div class="fg"><label class="fl">Arsa m²</label><input type="number" class="fi" id="a-m2" placeholder="500" inputmode="decimal"></div></div>
+    <div class="fr"><div class="fg"><label class="fl">DOP Kesintisi %</label><input type="number" class="fi" id="a-dop" placeholder="20" inputmode="decimal"></div>
+    <div class="fg"><label class="fl">Emsal (E)</label><input type="number" class="fi" id="a-emsal" placeholder="2.0" inputmode="decimal"></div></div>
+    <div class="fr"><div class="fg"><label class="fl">TAKS</label><input type="number" class="fi" id="a-taks" placeholder="0.40" inputmode="decimal"></div>
+    <div class="fg"><label class="fl">Ort. Daire m²</label><input type="number" class="fi" id="a-dm2" placeholder="100" inputmode="decimal"></div></div>
+    <div class="fr">
+      <div class="fg"><label class="fl">Tahmini İnşaat Maliyeti ₺/m²</label><input type="number" class="fi" id="a-mal-m2" placeholder="12000" inputmode="decimal"></div>
+      <div class="fg"><label class="fl">Tahmini Satış Fiyatı ₺/m²</label><input type="number" class="fi" id="a-sat-m2" placeholder="25000" inputmode="decimal"></div>
+    </div>
+    <button class="btn bp bbl" onclick="arsaHesapla()">Analiz Et</button>
+  </div></div>
+  <div id="arsa-res" style="display:none">
+    <div class="arg">
+      <div class="ar"><div class="arl">Net Arsa m²</div><div class="arv" id="ar-net">0</div><div class="aru">DOP sonrası</div></div>
+      <div class="ar"><div class="arl">İnşaat Alanı</div><div class="arv" id="ar-ins">0</div><div class="aru">m² (KAKS)</div></div>
+      <div class="ar"><div class="arl">Taban Alanı</div><div class="arv" id="ar-tab">0</div><div class="aru">m² (TAKS)</div></div>
+      <div class="ar"><div class="arl">Tahmini Kat</div><div class="arv" id="ar-kat">0</div><div class="aru">kat</div></div>
+      <div class="ar"><div class="arl">Tahmini Daire</div><div class="arv" id="ar-dai">0</div><div class="aru">adet</div></div>
+      <div class="ar"><div class="arl">Brüt Toplam</div><div class="arv" id="ar-brt">0</div><div class="aru">m²</div></div>
+      <div class="ar"><div class="arl">Toplam İnşaat Maliyeti</div><div class="arv" id="ar-mal-top">—</div><div class="aru">tahmini</div></div>
+      <div class="ar"><div class="arl">Toplam Satış Geliri</div><div class="arv" id="ar-sat-top">—</div><div class="aru">tahmini</div></div>
+      <div class="ar"><div class="arl">Tahmini Kâr</div><div class="arv" id="ar-kar" style="color:var(--grn)">—</div><div class="aru">brüt</div></div>
+      <div class="ar"><div class="arl">Kâr Marjı</div><div class="arv" id="ar-marj" style="color:var(--gold)">—</div><div class="aru">%</div></div>
+    </div>
+    <div class="inf" id="arsa-yorum"></div>
+  </div>
+</div>
+<div id="pg-maliyet" class="pg">
+  <div class="sh"><span class="st">Maliyet Hesabı</span><div class="sl"></div></div>
+  <div class="card"><div class="ch"><span class="ct">Proje Parametreleri</span></div><div class="cb">
+    <div class="fr"><div class="fg"><label class="fl">Proje Adı</label><input type="text" class="fi" id="m-ad" placeholder="Proje adı"></div>
+    <div class="fg"><label class="fl">İnşaat m²</label><input type="number" class="fi" id="m-m2" placeholder="1500" inputmode="decimal" onchange="malHes()"></div></div>
+    <div class="fr"><div class="fg"><label class="fl">Daire Sayısı</label><input type="number" class="fi" id="m-dai" placeholder="20" inputmode="numeric" onchange="malHes()"></div>
+    <div class="fg"><label class="fl">Kat Sayısı</label><input type="number" class="fi" id="m-kat" placeholder="5" inputmode="numeric"></div></div>
+  </div></div>
+  <div class="card"><div class="ch"><span class="ct">Maliyet Kalemleri</span><button class="btn bsm bp" onclick="openM('km')">+ Kalem</button></div>
+  <div class="cb"><div class="kl" id="kl"></div></div></div>
+  <div id="m-res" style="display:none"><div class="rb">
+    <div class="rr"><span class="rk">Toplam Maliyet</span><span class="rv g" id="mr-tot">₺0</span></div>
+    <div class="rr"><span class="rk">m² Maliyeti (İnşaat Alanı)</span><span class="rv g" id="mr-m2">—</span></div>
+    <div class="rr"><span class="rk">m² Maliyeti (Brüt Alan +%15)</span><span class="rv" id="mr-m2-brt">—</span></div>
+    <div class="rr rt"><div><div class="rk">Daire Başı</div></div><span class="rv lg" id="mr-dai">—</span></div>
+  </div></div>
+  <div class="card"><div class="ch"><span class="ct">Satış & Kâr</span></div><div class="cb">
+    <div class="fr"><div class="fg"><label class="fl">Satış ₺/m²</label><input type="number" class="fi" id="m-sm2" placeholder="25000" inputmode="decimal" onchange="karHes()"></div>
+    <div class="fg"><label class="fl">Toplam Satış ₺</label><input type="number" class="fi" id="m-st" placeholder="veya toplam" inputmode="decimal" onchange="karHes()"></div></div>
+    <button class="btn bp bbl" onclick="karHes()">Kâr Hesapla</button>
+  </div></div>
+  <div id="kar-res" style="display:none">
+    <div class="rb">
+      <div class="rr"><span class="rk">Satış Geliri</span><span class="rv" id="kr-gel">₺0</span></div>
+      <div class="rr"><span class="rk">Toplam Maliyet</span><span class="rv" id="kr-mal">₺0</span></div>
+      <div class="rr"><span class="rk">Net Kâr</span><span class="rv gr" id="kr-kar">₺0</span></div>
+      <div class="rr"><span class="rk">Kâr Marjı</span><span class="rv g" id="kr-marj">%0</span></div>
+      <div class="rr rt"><span class="rk">Başabaş m²</span><span class="rv lg" id="kr-bb">₺0</span></div>
+    </div>
+    <div id="rmtr" style="display:none" class="rmtr">
+      <div class="rmt">⬡ Risk Ölçeri</div>
+      <div class="rbg"><div class="rbf" id="rbr" style="width:0%"></div></div>
+      <div class="rbdg" id="rbdg"></div>
+      <div style="margin-top:8px;font-size:11px;color:var(--text-dim);font-family:'Crimson Pro',serif;font-style:italic;" id="rtx"></div>
+    </div>
+    <div id="sc-wrap" style="display:none">
+      <div class="sh" style="padding-top:4px;"><span class="st" style="font-size:9px;">Senaryo Simülasyonu</span><div class="sl"></div></div>
+      <div class="scg">
+        <div class="sc"><div class="scl">Maliyet +%20</div><div class="scv" id="sc1">—</div></div>
+        <div class="sc"><div class="scl">Satış -%10</div><div class="scv" id="sc2">—</div></div>
+        <div class="sc"><div class="scl">En Kötü</div><div class="scv" id="sc3">—</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="pg-teklif" class="pg">
+  <div class="sh"><span class="st">Teklif Analizi</span><div class="sl"></div></div>
+  <div class="itabs"><button class="it on" onclick="si('tg',this)">Analiz Et</button><button class="it" onclick="si('tk',this)">Karşılaştır</button></div>
+  <div id="tg" class="ip on">
+    <div class="card"><div class="ch"><span class="ct">Müteahhit Teklifi</span></div><div class="cb">
+      <div class="fg"><label class="fl">Firma / Müteahhit</label><input type="text" class="fi" id="t-fir" placeholder="Firma adı"></div>
+      <div class="fr"><div class="fg"><label class="fl">Teklif Türü</label><select class="fi" id="t-tur"><option value="yuzde">Yüzde Pay (%)</option><option value="m2">m² Birim Fiyatı</option><option value="got">Götürme Bedel</option></select></div>
+      <div class="fg"><label class="fl">Değer</label><input type="number" class="fi" id="t-deg" placeholder="45" inputmode="decimal"></div></div>
+      <div class="fr"><div class="fg"><label class="fl">İnşaat m²</label><input type="number" class="fi" id="t-m2" placeholder="1500" inputmode="decimal"></div>
+      <div class="fg"><label class="fl">Satış ₺/m²</label><input type="number" class="fi" id="t-sat" placeholder="25000" inputmode="decimal"></div></div>
+      <div class="fg"><label class="fl">Piyasa Maliyet ₺/m²</label><input type="number" class="fi" id="t-piy" placeholder="15000" inputmode="decimal"></div>
+      <button class="btn bp bbl" onclick="tekAnaliz()">Analiz Et</button>
+    </div></div>
+    <div id="t-res" style="display:none">
+      <div class="rb">
+        <div class="rr"><span class="rk">Müteahhit Payı</span><span class="rv" id="ta-mut">—</span></div>
+        <div class="rr"><span class="rk">Sana Kalan</span><span class="rv g" id="ta-sen">—</span></div>
+        <div class="rr"><span class="rk">Tahmini Maliyet</span><span class="rv" id="ta-mal">—</span></div>
+        <div class="rr"><span class="rk">Net Kârın</span><span class="rv gr" id="ta-kar">—</span></div>
+        <div class="rr rt"><div class="rk">Değerlendirme</div><div class="tkv" id="ta-vrd">—</div></div>
+      </div>
+      <div class="inf" id="ta-ac" style="margin-top:4px;"></div>
+      <div style="padding:0 14px;margin:8px 0;"><button class="btn bo bbl" onclick="tekKaydet()">Karşılaştırmaya Kaydet</button></div>
+    </div>
+  </div>
+  <div id="tk" class="ip"><div id="tk-list"><div class="empty"><div class="ei">⚖</div><p>Teklif yok.</p></div></div></div>
+</div>
+<div id="pg-donusum" class="pg">
+  <div class="sh"><span class="st">Dönüşüm Projesi</span><div class="sl"></div></div>
+  <div class="itabs"><button class="it on" onclick="si('hs-l',this)">Hak Sahipleri</button><button class="it" onclick="si('hs-e',this)">+ Ekle</button><button class="it" onclick="si('hs-o',this);hsOzet()">Özet</button></div>
+  <div id="hs-l" class="ip on"><div id="hs-lc"><div class="empty"><div class="ei">🏛</div><p>Henüz hak sahibi eklenmedi.</p></div></div></div>
+  <div id="hs-e" class="ip"><div class="card"><div class="ch"><span class="ct">Yeni Hak Sahibi</span></div><div class="cb">
+    <div class="fr"><div class="fg"><label class="fl">Ad Soyad</label><input type="text" class="fi" id="hs-ad" placeholder="Ad soyad"></div>
+    <div class="fg"><label class="fl">Daire / Bölüm</label><input type="text" class="fi" id="hs-dr" placeholder="D1"></div></div>
+    <div class="fr"><div class="fg"><label class="fl">Mevcut m²</label><input type="number" class="fi" id="hs-m2" placeholder="90" inputmode="decimal"></div>
+    <div class="fg"><label class="fl">Hak Tutarı ₺</label><input type="number" class="fi" id="hs-hak" placeholder="2500000" inputmode="decimal"></div></div>
+    <div class="fr"><div class="fg"><label class="fl">Ödenen ₺</label><input type="number" class="fi" id="hs-od" placeholder="500000" inputmode="decimal"></div>
+    <div class="fg"><label class="fl">Yeni Daire</label><input type="text" class="fi" id="hs-yn" placeholder="3+1, Blok A"></div></div>
+    <div class="fg"><label class="fl">Notlar</label><input type="text" class="fi" id="hs-nt" placeholder="Kira yardımı, özel şart..."></div>
+    <button class="btn bp bbl" onclick="hsEkle()">Kaydet</button>
+  </div></div></div>
+  <div id="hs-o" class="ip">
+    <div class="rb">
+      <div class="rr"><span class="rk">Toplam Hak Sahibi</span><span class="rv g" id="hso-s">0</span></div>
+      <div class="rr"><span class="rk">Toplam Hak Tutarı</span><span class="rv" id="hso-t">₺0</span></div>
+      <div class="rr"><span class="rk">Toplam Ödenen</span><span class="rv gr" id="hso-o">₺0</span></div>
+      <div class="rr rt"><span class="rk">Kalan Borç</span><span class="rv lg re" id="hso-k">₺0</span></div>
+    </div>
+    <div class="rmtr"><div class="rmt">⬡ Ödeme Tamamlanma</div>
+      <div class="rbg"><div class="rbf lo" id="hs-pb" style="width:0%"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:5px;">
+        <span style="font-family:'Cinzel',serif;font-size:7.5px;color:var(--text-dim)">%0</span>
+        <span style="font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;color:var(--gold)" id="hs-pc">%0</span>
+        <span style="font-family:'Cinzel',serif;font-size:7.5px;color:var(--text-dim)">%100</span>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="pg-hakodeme" class="pg">
+  <div class="sh"><span class="st">Hakediş Takibi</span><div class="sl"></div><button class="btn bsm bp" onclick="openM('hkm')">+ Hakediş</button></div>
+  <div class="itabs"><button class="it on" onclick="si('hk-l',this)">Tümü</button><button class="it" onclick="si('hk-o',this);hkOzet()">Özet</button></div>
+  <div id="hk-l" class="ip on"><div id="hk-lc"><div class="empty"><div class="ei">🧾</div><p>Hakediş kaydı yok.</p></div></div></div>
+  <div id="hk-o" class="ip"><div class="rb">
+    <div class="rr"><span class="rk">Toplam Hakediş</span><span class="rv g" id="hko-top">₺0</span></div>
+    <div class="rr"><span class="rk">Ödenen</span><span class="rv gr" id="hko-od">₺0</span></div>
+    <div class="rr"><span class="rk">Gecikme Sayısı</span><span class="rv" id="hko-gec">0</span></div>
+    <div class="rr rt"><span class="rk">Kalan Ödeme</span><span class="rv lg re" id="hko-kal">₺0</span></div>
+  </div></div>
+</div>
+<div id="pg-ruhsat" class="pg">
+  <div class="sh"><span class="st">Ruhsat & Yasal Süreç</span><div class="sl"></div><button class="btn bsm bp" onclick="openM('rhm')">+ Proje</button></div>
+  <div id="rh-lc"><div class="empty"><div class="ei">📋</div><p>Ruhsat projesi eklenmedi.</p></div></div>
+</div>
+<div id="pg-stok" class="pg">
+  <div class="sh"><span class="st">Malzeme & Stok</span><div class="sl"></div><button class="btn bsm bp" onclick="openM('skm')">+ Malzeme</button></div>
+  <div id="sk-lc"><div class="empty"><div class="ei">📦</div><p>Stok kaydı yok.</p></div></div>
+</div>
+<div id="pg-projeler" class="pg">
+  <div class="sh"><span class="st">Proje Takibi</span><div class="sl"></div><button class="btn bsm bp" onclick="openM('pm')">+ Yeni</button></div>
+  <div id="pj-list"><div class="empty"><div class="ei">🏗</div><p>Henüz proje eklenmedi.</p></div></div>
+</div>
+<div id="pg-gunluk" class="pg">
+  <div class="sh"><span class="st">Şantiye Günlüğü</span><div class="sl"></div><button class="btn bsm bp" onclick="openM('glm')">+ Kayıt</button></div>
+  <div id="gl-lc"><div class="empty"><div class="ei">📓</div><p>Günlük kayıt yok.</p></div></div>
+</div>
+<div id="pg-muhatap" class="pg">
+  <div class="sh"><span class="st">Muhatap Rehberi</span><div class="sl"></div><button class="btn bsm bp" onclick="openM('mhm')">+ Ekle</button></div>
+  <div class="itabs"><button class="it on" onclick="si('mh-hep',this)">Tümü</button><button class="it" onclick="si('mh-mut',this)">Müteahhit</button><button class="it" onclick="si('mh-res',this)">Resmi</button><button class="it" onclick="si('mh-dg',this)">Diğer</button></div>
+  <div id="mh-hep" class="ip on"><div id="mh-hc"></div></div>
+  <div id="mh-mut" class="ip"><div id="mh-mc"></div></div>
+  <div id="mh-res" class="ip"><div id="mh-rc"></div></div>
+  <div id="mh-dg" class="ip"><div id="mh-dc"></div></div>
+</div>
+<div id="pg-fiyat" class="pg">
+  <div class="sh"><span class="st">Birim Fiyat Paneli</span><div class="sl"></div></div>
+  <div class="inf">Piyasa birim fiyatlarını güncelle. Maliyet hesabında referans olarak kullanılır.</div>
+  <div class="card"><div class="ch"><span class="ct">Kaba İnşaat</span></div><div class="cb"><div id="fp-kaba"></div></div></div>
+  <div class="card"><div class="ch"><span class="ct">İnce İşler</span></div><div class="cb"><div id="fp-ince"></div></div></div>
+  <div class="card"><div class="ch"><span class="ct">Tesisat & Diğer</span></div><div class="cb"><div id="fp-tesisat"></div></div></div>
+  <div style="padding:0 14px 8px;"><button class="btn bp bbl" onclick="fiyatKaydet()">✦ Fiyatları Kaydet</button></div>
+</div>
+<div id="pg-yatirim" class="pg">
+  <div class="sh"><span class="st">Yatırım Karşılaştırma</span><div class="sl"></div></div>
+  <div class="inf">İnşaat projesi mi, yoksa alternatif yatırım mı daha kârlı?</div>
+  <div class="card"><div class="ch"><span class="ct">İnşaat Projesi</span></div><div class="cb">
+    <div class="fr"><div class="fg"><label class="fl">Arsa Maliyeti ₺</label><input type="number" class="fi" id="yv-arsa" placeholder="5000000" inputmode="decimal"></div>
+    <div class="fg"><label class="fl">İnşaat Maliyeti ₺</label><input type="number" class="fi" id="yv-ins" placeholder="10000000" inputmode="decimal"></div></div>
+    <div class="fr"><div class="fg"><label class="fl">Beklenen Satış ₺</label><input type="number" class="fi" id="yv-sat" placeholder="20000000" inputmode="decimal"></div>
+    <div class="fg"><label class="fl">Proje Süresi (yıl)</label><input type="number" class="fi" id="yv-yil" placeholder="3" inputmode="decimal"></div></div>
+    <div class="fg"><label class="fl">Ek Giderler % (ruhsat, kdv, noter vb.)</label><input type="number" class="fi" id="yv-ek" placeholder="8" inputmode="decimal"></div>
+  </div></div>
+  <div class="card"><div class="ch"><span class="ct">Alternatif Yatırım</span></div><div class="cb">
+    <div class="fr"><div class="fg"><label class="fl">Alternatif Tür</label>
+      <select class="fi" id="yv-alt"><option value="banka">Vadeli Mevduat</option><option value="enflasyon">TÜFE Korumalı</option><option value="dolar">Dolar/Altın</option><option value="kira">Kira Geliri</option><option value="ozel">Özel Getiri</option></select>
+    </div>
+    <div class="fg"><label class="fl">Yıllık Getiri %</label><input type="number" class="fi" id="yv-get" placeholder="45" inputmode="decimal"></div></div>
+  </div></div>
+  <div style="padding:0 14px 8px;"><button class="btn bp bbl" onclick="yatirimHesapla()">Karşılaştır</button></div>
+  <div id="yv-res" style="display:none">
+    <div class="yvc"><div class="yvh" id="yv-baslik">Karşılaştırma</div>
+      <div class="yvg">
+        <div class="yvs"><div class="yvst">İnşaat Projesi</div><div class="yvv" id="yv-ik">—</div><div class="yvd">net kâr</div><div style="margin-top:7px"><div class="yvv" id="yv-iroi" style="font-size:14px">—</div><div class="yvd">yıllık ROI</div></div></div>
+        <div class="yvs"><div class="yvst" id="yv-ab">Alternatif</div><div class="yvv" id="yv-ak">—</div><div class="yvd">net getiri</div><div style="margin-top:7px"><div class="yvv" id="yv-aroi" style="font-size:14px">—</div><div class="yvd">yıllık ROI</div></div></div>
+      </div>
+      <div class="yvwin" id="yv-win">—</div>
+    </div>
+    <div class="inf" id="yv-yorum" style="margin-top:0"></div>
+  </div>
+</div>
+<div id="pg-kira" class="pg">
+  <div class="sh"><span class="st">Kira Geliri Analizi</span><div class="sl"></div></div>
+  <div class="inf">Daireyi satmak yerine kiraya verseydin ne olurdu?</div>
+  <div class="card"><div class="ch"><span class="ct">Daire & Kira Bilgileri</span></div><div class="cb">
+    <div class="fr"><div class="fg"><label class="fl">Daire Değeri ₺</label><input type="number" class="fi" id="ki-val" placeholder="3000000" inputmode="decimal"></div>
+    <div class="fg"><label class="fl">Aylık Kira ₺</label><input type="number" class="fi" id="ki-kira" placeholder="15000" inputmode="decimal"></div></div>
+    <div class="fr"><div class="fg"><label class="fl">Daire m²</label><input type="number" class="fi" id="ki-m2" placeholder="100" inputmode="decimal"></div>
+    <div class="fg"><label class="fl">Yıllık Boşluk (ay)</label><input type="number" class="fi" id="ki-bos" placeholder="1" inputmode="decimal"></div></div>
+    <div class="fr"><div class="fg"><label class="fl">Yıllık Gider ₺ (aidat, bakım)</label><input type="number" class="fi" id="ki-gid" placeholder="24000" inputmode="decimal"></div>
+    <div class="fg"><label class="fl">Kira Artış %/yıl</label><input type="number" class="fi" id="ki-artis" placeholder="30" inputmode="decimal"></div></div>
+    <button class="btn bp bbl" onclick="kiraHesapla()">Hesapla</button>
+  </div></div>
+  <div id="ki-res" style="display:none">
+    <div class="kira-res">
+      <div class="kr-cell"><div class="kr-cl">Brüt Getiri</div><div class="kr-cv" id="kr-brut">—</div></div>
+      <div class="kr-cell"><div class="kr-cl">Net Getiri</div><div class="kr-cv" id="kr-net">—</div></div>
+      <div class="kr-cell"><div class="kr-cl">Geri Dönüş</div><div class="kr-cv" id="kr-geri">—</div></div>
+      <div class="kr-cell"><div class="kr-cl">m² Kira</div><div class="kr-cv" id="kr-m2k">—</div></div>
+      <div class="kr-cell"><div class="kr-cl">Yıllık Net Gelir</div><div class="kr-cv" id="kr-yillik">—</div></div>
+      <div class="kr-cell"><div class="kr-cl">5 Yıl Toplam</div><div class="kr-cv" id="kr-5yil">—</div></div>
+    </div>
+    <div class="inf" id="ki-yorum"></div>
+  </div>
+</div>
+<div id="pg-doviz" class="pg">
+  <div class="sh"><span class="st">Döviz & Kur Hesabı</span><div class="sl"></div></div>
+  <div class="inf">İthal malzeme ve döviz bazlı anlaşmalar için kur çevirici.</div>
+  <div class="card"><div class="ch"><span class="ct">Kur Bilgisi</span></div><div class="cb">
+    <div class="fr"><div class="fg"><label class="fl">USD/TL Kuru</label><input type="number" class="fi" id="dv-usd" placeholder="38.5" inputmode="decimal"></div>
+    <div class="fg"><label class="fl">EUR/TL Kuru</label><input type="number" class="fi" id="dv-eur" placeholder="41.2" inputmode="decimal"></div></div>
+    <div class="fg"><label class="fl">Altın ₺/gram</label><input type="number" class="fi" id="dv-altin" placeholder="3800" inputmode="decimal"></div>
+  </div></div>
+  <div class="card"><div class="ch"><span class="ct">Çevirici</span></div><div class="cb">
+    <div class="fr"><div class="fg"><label class="fl">Miktar</label><input type="number" class="fi" id="dv-mik" placeholder="100000" inputmode="decimal" onchange="dovizHesapla()"></div>
+    <div class="fg"><label class="fl">Birim</label>
+      <select class="fi" id="dv-bir" onchange="dovizHesapla()">
+        <option value="usd">USD → TL</option><option value="eur">EUR → TL</option>
+        <option value="tl_usd">TL → USD</option><option value="tl_eur">TL → EUR</option>
+        <option value="altin">Gram Altın → TL</option><option value="tl_altin">TL → Gram Altın</option>
+      </select>
+    </div></div>
+    <button class="btn bp bbl" onclick="dovizHesapla()">Hesapla</button>
+    <div id="dv-res" style="display:none;font-family:'Cinzel',serif;font-size:19px;font-weight:700;color:var(--gold-light);text-align:center;margin-top:12px;"></div>
+    <div id="dv-sub" style="display:none;font-size:9.5px;color:var(--text-dim);text-align:center;font-family:'Crimson Pro',serif;font-style:italic;margin-top:3px;"></div>
+  </div></div>
+  <div class="card"><div class="ch"><span class="ct">Malzeme Kur Hesabı</span></div><div class="cb">
+    <div class="fg"><label class="fl">Malzeme Adı</label><input type="text" class="fi" id="dv-mal" placeholder="Alüminyum doğrama"></div>
+    <div class="fr"><div class="fg"><label class="fl">Döviz Fiyatı</label><input type="number" class="fi" id="dv-malf" placeholder="50000" inputmode="decimal"></div>
+    <div class="fg"><label class="fl">Para Birimi</label><select class="fi" id="dv-malb"><option value="usd">USD</option><option value="eur">EUR</option></select></div></div>
+    <div class="fg"><label class="fl">Miktar / Adet</label><input type="number" class="fi" id="dv-malm" placeholder="1" inputmode="decimal"></div>
+    <button class="btn bp bbl" onclick="malzemeKurHesapla()">TL Karşılığını Hesapla</button>
+    <div id="dv-malres" style="display:none;margin-top:10px;" class="rb">
+      <div class="rr"><span class="rk">Birim TL</span><span class="rv g" id="dv-mrb">—</span></div>
+      <div class="rr rt"><span class="rk">Toplam TL</span><span class="rv lg" id="dv-mrt">—</span></div>
+    </div>
+  </div></div>
+</div>
+<div id="pg-notlar" class="pg">
+  <div class="sh"><span class="st">Notlar & Kararlar</span><div class="sl"></div><button class="btn bsm bp" onclick="openM('ntm')">+ Not</button></div>
+  <div class="itabs"><button class="it on" onclick="si('nt-all',this)">Tümü</button><button class="it" onclick="si('nt-krd',this)">Kararlar</button><button class="it" onclick="si('nt-trh',this)">Tarihler</button></div>
+  <div id="nt-all" class="ip on"><div id="nt-ac"></div></div>
+  <div id="nt-krd" class="ip"><div id="nt-kc"></div></div>
+  <div id="nt-trh" class="ip"><div id="nt-tc"></div></div>
+</div>
+<div id="pg-rapor" class="pg">
+  <div class="sh"><span class="st">PDF Rapor</span><div class="sl"></div></div>
+  <div class="inf">Tüm veriler otomatik derlenir. Rapor Oluştur → Yazdır → PDF Olarak Kaydet.</div>
+  <div class="card"><div class="ch"><span class="ct">Rapor Ayarları</span></div><div class="cb">
+    <div class="fg"><label class="fl">Rapor Başlığı</label><input type="text" class="fi" id="rp-bas" value="Kandaloğlu İnşaat — Proje Analiz Raporu"></div>
+    <div class="fr"><div class="fg"><label class="fl">Hazırlayan</label><input type="text" class="fi" id="rp-haz" placeholder="Ad Soyad"></div>
+    <div class="fg"><label class="fl">Ek Not</label><input type="text" class="fi" id="rp-nt2" placeholder="Tarih, notlar..."></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px;">
+      <label style="display:flex;align-items:center;gap:7px;font-family:'Cinzel',serif;font-size:7.5px;color:var(--text-dim);cursor:pointer;"><input type="checkbox" id="rp-mal" checked style="accent-color:var(--gold)"> Maliyet</label>
+      <label style="display:flex;align-items:center;gap:7px;font-family:'Cinzel',serif;font-size:7.5px;color:var(--text-dim);cursor:pointer;"><input type="checkbox" id="rp-kar" checked style="accent-color:var(--gold)"> Kâr/Zarar</label>
+      <label style="display:flex;align-items:center;gap:7px;font-family:'Cinzel',serif;font-size:7.5px;color:var(--text-dim);cursor:pointer;"><input type="checkbox" id="rp-tek" checked style="accent-color:var(--gold)"> Teklifler</label>
+      <label style="display:flex;align-items:center;gap:7px;font-family:'Cinzel',serif;font-size:7.5px;color:var(--text-dim);cursor:pointer;"><input type="checkbox" id="rp-hs" checked style="accent-color:var(--gold)"> Hak Sahipleri</label>
+      <label style="display:flex;align-items:center;gap:7px;font-family:'Cinzel',serif;font-size:7.5px;color:var(--text-dim);cursor:pointer;"><input type="checkbox" id="rp-hk" checked style="accent-color:var(--gold)"> Hakediş</label>
+      <label style="display:flex;align-items:center;gap:7px;font-family:'Cinzel',serif;font-size:7.5px;color:var(--text-dim);cursor:pointer;"><input type="checkbox" id="rp-stk" checked style="accent-color:var(--gold)"> Stok</label>
+      <label style="display:flex;align-items:center;gap:7px;font-family:'Cinzel',serif;font-size:7.5px;color:var(--text-dim);cursor:pointer;"><input type="checkbox" id="rp-mh" checked style="accent-color:var(--gold)"> Muhataplar</label>
+      <label style="display:flex;align-items:center;gap:7px;font-family:'Cinzel',serif;font-size:7.5px;color:var(--text-dim);cursor:pointer;"><input type="checkbox" id="rp-not" checked style="accent-color:var(--gold)"> Notlar</label>
+    </div>
+    <button class="btn bp bbl" onclick="raporOlustur()">📄 Rapor Oluştur</button>
+  </div></div>
+</div>
+<div id="pg-tapu" class="pg">
+  <div class="sh"><span class="st">Tapu & İpotek</span><div class="sl"></div><button class="btn bsm bp" onclick="openM('tpm')">+ Ekle</button></div>
+  <div id="tp-lc"><div class="empty"><div class="ei">📜</div><p>Tapu kaydı eklenmedi.</p></div></div>
+</div>
+<div id="pg-vergi" class="pg">
+  <div class="sh"><span class="st">Vergi & SGK Hesabı</span><div class="sl"></div></div>
+  <div class="inf">İnşaat projenizdeki vergi ve SGK yükümlülüklerini hesaplayın.</div>
+  <div class="card"><div class="ch"><span class="ct">Proje Bilgileri</span></div><div class="cb">
+    <div class="fr"><div class="fg"><label class="fl">Toplam Satış Geliri ₺</label><input type="number" class="fi" id="vg-gelir" placeholder="10000000" inputmode="decimal"></div>
+    <div class="fg"><label class="fl">Toplam Maliyet ₺</label><input type="number" class="fi" id="vg-maliyet" placeholder="6000000" inputmode="decimal"></div></div>
+    <div class="fr"><div class="fg"><label class="fl">İşçi Sayısı</label><input type="number" class="fi" id="vg-isci" placeholder="20" inputmode="numeric"></div>
+    <div class="fg"><label class="fl">Ortalama Maaş ₺</label><input type="number" class="fi" id="vg-maas" placeholder="25000" inputmode="decimal"></div></div>
+    <div class="fr"><div class="fg"><label class="fl">Proje Süresi (ay)</label><input type="number" class="fi" id="vg-sure" placeholder="18" inputmode="numeric"></div>
+    <div class="fg"><label class="fl">KDV Oranı %</label><select class="fi" id="vg-kdv"><option value="1">%1 (sosyal konut)</option><option value="8" selected>%8 (150m² altı)</option><option value="18">%18 (150m² üstü)</option></select></div></div>
+    <button class="btn bp bbl" onclick="vergiHesapla()">Hesapla</button>
+  </div></div>
+  <div id="vg-res" style="display:none">
+    <div class="rb">
+      <div class="rr"><span class="rk">KDV Tutarı</span><span class="rv re" id="vg-r-kdv">—</span></div>
+      <div class="rr"><span class="rk">Stopaj Vergisi (%3)</span><span class="rv re" id="vg-r-stop">—</span></div>
+      <div class="rr"><span class="rk">Gelir Vergisi (tahmini)</span><span class="rv re" id="vg-r-gelirv">—</span></div>
+      <div class="rr"><span class="rk">SGK İşveren Payı</span><span class="rv re" id="vg-r-sgk">—</span></div>
+      <div class="rr"><span class="rk">Toplam Vergi & SGK</span><span class="rv re" id="vg-r-top">—</span></div>
+      <div class="rr rt"><span class="rk">Vergi Sonrası Net Kâr</span><span class="rv lg" id="vg-r-net">—</span></div>
+    </div>
+    <div class="inf">⚠ Bu hesaplamalar tahminidir. Kesin rakamlar için mali müşavirinize danışın.</div>
+  </div>
+</div>
+<div id="pg-musteri" class="pg">
+  <div class="sh"><span class="st">Alıcı & Daire Takibi</span><div class="sl"></div><button class="btn bsm bp" onclick="openM('msm')">+ Alıcı</button></div>
+  <div class="itabs"><button class="it on" onclick="si('ms-l',this)">Tümü</button><button class="it" onclick="si('ms-o',this);musteriOzet()">Özet</button></div>
+  <div id="ms-l" class="ip on"><div id="ms-lc"><div class="empty"><div class="ei">🏠</div><p>Alıcı kaydı eklenmedi.</p></div></div></div>
+  <div id="ms-o" class="ip">
+    <div class="rb">
+      <div class="rr"><span class="rk">Toplam Alıcı</span><span class="rv g" id="mso-say">0</span></div>
+      <div class="rr"><span class="rk">Toplam Satış Değeri</span><span class="rv g" id="mso-top">₺0</span></div>
+      <div class="rr"><span class="rk">Toplam Tahsilat</span><span class="rv gr" id="mso-tah">₺0</span></div>
+      <div class="rr rt"><span class="rk">Kalan Alacak</span><span class="rv lg re" id="mso-kal">₺0</span></div>
+    </div>
+  </div>
+</div>
+<div id="pg-hatir" class="pg">
+  <div class="sh"><span class="st">Hatırlatıcılar & Alarmlar</span><div class="sl"></div><button class="btn bsm bp" onclick="openM('htm')">+ Alarm</button></div>
+  <div id="ht-lc"><div class="empty"><div class="ei">🔔</div><p>Henüz hatırlatıcı eklenmedi.</p></div></div>
+</div>
+<div id="pg-yedek" class="pg">
+  <div class="sh"><span class="st">Veri Yedekleme</span><div class="sl"></div></div>
+  <div class="inf">Tüm verileriniz tarayıcıda saklanır. Telefon sıfırlanırsa kaybolabilir. Düzenli yedek alın.</div>
+  <div class="card"><div class="ch"><span class="ct">Dışa Aktar</span></div><div class="cb">
+    <div style="font-family:'Crimson Pro',serif;font-size:12px;color:var(--text-dim);font-style:italic;margin-bottom:13px;line-height:1.6">Tüm verilerinizi (kalemler, projeler, hak sahipleri, notlar vb.) JSON dosyası olarak indirin. Güvenli bir yerde saklayın.</div>
+    <button class="btn bp bbl" onclick="veriDisaAktar()">⬇ Veriyi İndir (JSON)</button>
+  </div></div>
+  <div class="card"><div class="ch"><span class="ct">İçe Aktar</span></div><div class="cb">
+    <div style="font-family:'Crimson Pro',serif;font-size:12px;color:var(--text-dim);font-style:italic;margin-bottom:13px;line-height:1.6">Daha önce aldığınız yedek dosyasını seçin. Mevcut veriler silinecek, yerine yedek yüklenecektir.</div>
+    <input type="file" id="yd-file" accept=".json" style="display:none" onchange="veriIceAktar(this)">
+    <button class="btn bo bbl" onclick="v('yd-file').click()">⬆ Yedek Dosyası Seç</button>
+    <div id="yd-msg" style="margin-top:10px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:1px;color:var(--grn);display:none;text-align:center;"></div>
+  </div></div>
+  <div class="card"><div class="ch"><span class="ct">Veri Özeti</span></div><div class="cb">
+    <div id="yd-ozet" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
+  </div></div>
+  <div class="card"><div class="ch"><span class="ct" style="color:var(--red)">Tehlike Bölgesi</span></div><div class="cb">
+    <div style="font-family:'Crimson Pro',serif;font-size:12px;color:var(--text-dim);font-style:italic;margin-bottom:13px;line-height:1.6">Tüm verileri kalıcı olarak siler. Bu işlem geri alınamaz.</div>
+    <button class="btn bbl" style="background:transparent;border:1px solid var(--red);color:var(--red)" onclick="veriSifirla()">🗑 Tüm Verileri Sil</button>
+  </div></div>
+</div>
+</main>
+<div class="mov" id="km"><div class="modal"><div class="mhndl"></div><div class="mtl">Maliyet Kalemi</div><div class="mbd">
+  <div class="fg"><label class="fl">Kalem Adı</label><input type="text" class="fi" id="mk-ad" placeholder="Kalem adı"></div>
+  <div class="fr"><div class="fg"><label class="fl">Miktar</label><input type="number" class="fi" id="mk-mkt" placeholder="100" inputmode="decimal"></div>
+  <div class="fg"><label class="fl">Birim</label><select class="fi" id="mk-bir"><option>m²</option><option>m³</option><option>adet</option><option>ton</option><option>kg</option><option>m</option><option>LS</option></select></div></div>
+  <div class="fg"><label class="fl">Birim Fiyat ₺</label><input type="number" class="fi" id="mk-fiy" placeholder="1500" inputmode="decimal"></div>
+  <div class="fg"><label class="fl">Kategori</label><select class="fi" id="mk-kat"><option>Kaba İnşaat</option><option>İnce İşler</option><option>Elektrik/Tesisat</option><option>Zemin/Arsa</option><option>Resmi Giderler</option><option>Beklenmeyen</option><option>Diğer</option></select></div>
+  <button class="btn bp bbl" onclick="kalemEkle()">Kaydet</button>
+  <button class="btn bo bbl mt8" style="margin-top:8px" onclick="closeM('km')">İptal</button>
+</div></div></div>
+<div class="mov" id="pm"><div class="modal"><div class="mhndl"></div><div class="mtl">Yeni Proje</div><div class="mbd">
+  <div class="fg"><label class="fl">Proje Adı</label><input type="text" class="fi" id="pm-ad" placeholder="Proje adı"></div>
+  <div class="fr"><div class="fg"><label class="fl">Konum</label><input type="text" class="fi" id="pm-loc" placeholder="İstanbul"></div>
+  <div class="fg"><label class="fl">Durum</label><select class="fi" id="pm-dur"><option value="pl">Planlama</option><option value="ac">Aktif</option><option value="dn">Tamamlandı</option></select></div></div>
+  <div class="fr"><div class="fg"><label class="fl">İnşaat m²</label><input type="number" class="fi" id="pm-m2" placeholder="2000" inputmode="decimal"></div>
+  <div class="fg"><label class="fl">Bütçe ₺</label><input type="number" class="fi" id="pm-but" placeholder="5000000" inputmode="decimal"></div></div>
+  <div class="fr"><div class="fg"><label class="fl">Başlangıç</label><input type="date" class="fi" id="pm-bas"></div>
+  <div class="fg"><label class="fl">Tahmini Bitiş</label><input type="date" class="fi" id="pm-bit"></div></div>
+  <div class="fg"><label class="fl">Notlar</label><input type="text" class="fi" id="pm-nt" placeholder="Proje notları"></div>
+  <button class="btn bp bbl" onclick="projeEkle()">Kaydet</button>
+  <button class="btn bo bbl mt8" style="margin-top:8px" onclick="closeM('pm')">İptal</button>
+</div></div></div>
+<div class="mov" id="hkm"><div class="modal"><div class="mhndl"></div><div class="mtl">Hakediş Ekle</div><div class="mbd">
+  <div class="fg"><label class="fl">Müteahhit / Firma</label><input type="text" class="fi" id="hk-fir" placeholder="Firma adı"></div>
+  <div class="fg"><label class="fl">İş Açıklaması</label><input type="text" class="fi" id="hk-is" placeholder="Kaba inşaat, 3. kat..."></div>
+  <div class="fr"><div class="fg"><label class="fl">Hakediş Tutarı ₺</label><input type="number" class="fi" id="hk-tut" placeholder="500000" inputmode="decimal"></div>
+  <div class="fg"><label class="fl">Ödenen ₺</label><input type="number" class="fi" id="hk-od" placeholder="250000" inputmode="decimal"></div></div>
+  <div class="fr"><div class="fg"><label class="fl">Vade Tarihi</label><input type="date" class="fi" id="hk-vade"></div>
+  <div class="fg"><label class="fl">Durum</label><select class="fi" id="hk-dur"><option value="bekliyor">Bekliyor</option><option value="kismen">Kısmen Ödendi</option><option value="odendi">Tam Ödendi</option><option value="gecikti">Gecikti</option></select></div></div>
+  <div class="fg"><label class="fl">Notlar</label><input type="text" class="fi" id="hk-nt" placeholder="Notlar..."></div>
+  <button class="btn bp bbl" onclick="hkEkle()">Kaydet</button>
+  <button class="btn bo bbl mt8" style="margin-top:8px" onclick="closeM('hkm')">İptal</button>
+</div></div></div>
+<div class="mov" id="rhm"><div class="modal"><div class="mhndl"></div><div class="mtl">Ruhsat Projesi</div><div class="mbd">
+  <div class="fg"><label class="fl">Proje Adı</label><input type="text" class="fi" id="rh-ad" placeholder="Proje adı"></div>
+  <div class="fg"><label class="fl">Ada / Parsel</label><input type="text" class="fi" id="rh-ada" placeholder="123 / 45"></div>
+  <div style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase;margin-bottom:9px;">Tamamlanan Aşamaları İşaretle</div>
+  <div id="rh-adimlar" style="display:flex;flex-direction:column;gap:8px;margin-bottom:13px;"></div>
+  <button class="btn bp bbl" onclick="rhEkle()">Kaydet</button>
+  <button class="btn bo bbl mt8" style="margin-top:8px" onclick="closeM('rhm')">İptal</button>
+</div></div></div>
+<div class="mov" id="skm"><div class="modal"><div class="mhndl"></div><div class="mtl">Malzeme Ekle</div><div class="mbd">
+  <div class="fg"><label class="fl">Malzeme Adı</label><input type="text" class="fi" id="sk-ad" placeholder="Demir çubuk"></div>
+  <div class="fr"><div class="fg"><label class="fl">Gelen Miktar</label><input type="number" class="fi" id="sk-gel" placeholder="10" inputmode="decimal"></div>
+  <div class="fg"><label class="fl">Birim</label><select class="fi" id="sk-bir"><option>ton</option><option>m³</option><option>m²</option><option>adet</option><option>kg</option><option>m</option></select></div></div>
+  <div class="fr"><div class="fg"><label class="fl">Kullanılan</label><input type="number" class="fi" id="sk-kul" placeholder="7" inputmode="decimal"></div>
+  <div class="fg"><label class="fl">Birim Fiyat ₺</label><input type="number" class="fi" id="sk-fiy" placeholder="45000" inputmode="decimal"></div></div>
+  <div class="fr"><div class="fg"><label class="fl">Proje</label><input type="text" class="fi" id="sk-prj" placeholder="Proje adı"></div>
+  <div class="fg"><label class="fl">Tarih</label><input type="date" class="fi" id="sk-trh"></div></div>
+  <button class="btn bp bbl" onclick="skEkle()">Kaydet</button>
+  <button class="btn bo bbl mt8" style="margin-top:8px" onclick="closeM('skm')">İptal</button>
+</div></div></div>
+<div class="mov" id="glm"><div class="modal"><div class="mhndl"></div><div class="mtl">Şantiye Kaydı</div><div class="mbd">
+  <div class="fr"><div class="fg"><label class="fl">Tarih</label><input type="date" class="fi" id="gl-trh"></div>
+  <div class="fg"><label class="fl">Proje</label><input type="text" class="fi" id="gl-prj" placeholder="Proje adı"></div></div>
+  <div class="fg"><label class="fl">Tür</label><select class="fi" id="gl-tur"><option value="yapi">Yapı İlerlemesi</option><option value="sorun">Sorun / Gecikme</option><option value="teslimat">Malzeme Teslimatı</option><option value="diger">Diğer</option></select></div>
+  <div class="fg"><label class="fl">Not / Açıklama</label><textarea class="fi" id="gl-ic" placeholder="Bugün ne oldu, ne yapıldı..." rows="4"></textarea></div>
+  <button class="btn bp bbl" onclick="glEkle()">Kaydet</button>
+  <button class="btn bo bbl mt8" style="margin-top:8px" onclick="closeM('glm')">İptal</button>
+</div></div></div>
+<div class="mov" id="mhm"><div class="modal"><div class="mhndl"></div><div class="mtl">Yeni Muhatap</div><div class="mbd">
+  <div class="fr"><div class="fg"><label class="fl">Ad Soyad / Firma</label><input type="text" class="fi" id="mh-ad" placeholder="Adı"></div>
+  <div class="fg"><label class="fl">Rol</label><select class="fi" id="mh-rol"><option value="muteahhit">Müteahhit</option><option value="mimar">Mimar / Mühendis</option><option value="belediye">Belediye / Kadastro</option><option value="noter">Noter / Avukat</option><option value="banka">Banka / Finans</option><option value="musteri">Müşteri / Alıcı</option><option value="tedarik">Tedarikçi</option><option value="diger">Diğer</option></select></div></div>
+  <div class="fr"><div class="fg"><label class="fl">Telefon</label><input type="tel" class="fi" id="mh-tel" placeholder="05XX XXX XX XX"></div>
+  <div class="fg"><label class="fl">E-posta</label><input type="email" class="fi" id="mh-mail" placeholder="@"></div></div>
+  <div class="fr"><div class="fg"><label class="fl">Firma / Kurum</label><input type="text" class="fi" id="mh-firm" placeholder="Firma adı"></div>
+  <div class="fg"><label class="fl">İlgili Proje</label><input type="text" class="fi" id="mh-prj" placeholder="Proje adı"></div></div>
+  <div class="fg"><label class="fl">Notlar</label><textarea class="fi" id="mh-nt" placeholder="Önemli notlar..." rows="3"></textarea></div>
+  <button class="btn bp bbl" onclick="muhatapEkle()">Kaydet</button>
+  <button class="btn bo bbl mt8" style="margin-top:8px" onclick="closeM('mhm')">İptal</button>
+</div></div></div>
+<div class="mov" id="ntm"><div class="modal"><div class="mhndl"></div><div class="mtl">Yeni Not</div><div class="mbd">
+  <div class="fg"><label class="fl">Başlık</label><input type="text" class="fi" id="nt-bas" placeholder="Not başlığı"></div>
+  <div class="fr"><div class="fg"><label class="fl">Tür</label><select class="fi" id="nt-tur"><option value="genel">Genel Not</option><option value="karar">Kritik Karar</option><option value="tarih">Önemli Tarih</option><option value="risk">Risk Notu</option></select></div>
+  <div class="fg"><label class="fl">Tarih</label><input type="date" class="fi" id="nt-trh"></div></div>
+  <div class="fg"><label class="fl">İlgili Proje</label><input type="text" class="fi" id="nt-prj" placeholder="Opsiyonel"></div>
+  <div class="fg"><label class="fl">İçerik</label><textarea class="fi" id="nt-ic" placeholder="Detaylar..." rows="4"></textarea></div>
+  <button class="btn bp bbl" onclick="notEkle()">Kaydet</button>
+  <button class="btn bo bbl mt8" style="margin-top:8px" onclick="closeM('ntm')">İptal</button>
+</div></div></div>
+<div class="mov" id="tpm"><div class="modal"><div class="mhndl"></div><div class="mtl">Tapu & İpotek Kaydı</div><div class="mbd">
+  <div class="fg"><label class="fl">Tapu Sahibi</label><input type="text" class="fi" id="tp-sahip" placeholder="Ad Soyad / Firma"></div>
+  <div class="fr"><div class="fg"><label class="fl">Ada / Parsel</label><input type="text" class="fi" id="tp-ada" placeholder="123 / 45"></div>
+  <div class="fg"><label class="fl">m²</label><input type="number" class="fi" id="tp-m2" placeholder="500" inputmode="decimal"></div></div>
+  <div class="fr"><div class="fg"><label class="fl">Tapu Türü</label><select class="fi" id="tp-tur"><option value="arsa">Arsa</option><option value="bina">Bina</option><option value="kat">Kat Mülkiyeti</option><option value="irtifak">İrtifak Hakkı</option></select></div>
+  <div class="fg"><label class="fl">Durum</label><select class="fi" id="tp-dur"><option value="temiz">Temiz</option><option value="ipotekli">İpotekli</option><option value="hacizli">Hacizli</option><option value="devir">Devir Sürecinde</option></select></div></div>
+  <div class="fr"><div class="fg"><label class="fl">Satın Alma Bedeli ₺</label><input type="number" class="fi" id="tp-bedel" placeholder="5000000" inputmode="decimal"></div>
+  <div class="fg"><label class="fl">İpotek Tutarı ₺</label><input type="number" class="fi" id="tp-ipotek" placeholder="0" inputmode="decimal"></div></div>
+  <div class="fr"><div class="fg"><label class="fl">Tapu Tarihi</label><input type="date" class="fi" id="tp-tarih"></div>
+  <div class="fg"><label class="fl">Devir Tarihi (tahmini)</label><input type="date" class="fi" id="tp-devir"></div></div>
+  <div class="fg"><label class="fl">Notlar</label><textarea class="fi" id="tp-not" placeholder="İpotek bankası, özel şartlar..." rows="3"></textarea></div>
+  <button class="btn bp bbl" onclick="tapuEkle()">Kaydet</button>
+  <button class="btn bo bbl mt8" style="margin-top:8px" onclick="closeM('tpm')">İptal</button>
+</div></div></div>
+<div class="mov" id="msm"><div class="modal"><div class="mhndl"></div><div class="mtl">Alıcı & Daire Kaydı</div><div class="mbd">
+  <div class="fr"><div class="fg"><label class="fl">Alıcı Adı</label><input type="text" class="fi" id="ms-ad" placeholder="Ad Soyad"></div>
+  <div class="fg"><label class="fl">Telefon</label><input type="tel" class="fi" id="ms-tel" placeholder="05XX XXX XX XX"></div></div>
+  <div class="fr"><div class="fg"><label class="fl">Daire No / Blok</label><input type="text" class="fi" id="ms-daire" placeholder="D5, A Blok 3. Kat"></div>
+  <div class="fg"><label class="fl">m²</label><input type="number" class="fi" id="ms-m2" placeholder="110" inputmode="decimal"></div></div>
+  <div class="fr"><div class="fg"><label class="fl">Satış Fiyatı ₺</label><input type="number" class="fi" id="ms-fiyat" placeholder="3500000" inputmode="decimal"></div>
+  <div class="fg"><label class="fl">Ön Ödeme ₺</label><input type="number" class="fi" id="ms-on" placeholder="500000" inputmode="decimal"></div></div>
+  <div class="fr"><div class="fg"><label class="fl">Sözleşme Tarihi</label><input type="date" class="fi" id="ms-sozlesme"></div>
+  <div class="fg"><label class="fl">Teslim Tarihi</label><input type="date" class="fi" id="ms-teslim"></div></div>
+  <div class="fg"><label class="fl">Durum</label><select class="fi" id="ms-dur"><option value="sozlesme">Sözleşme Yapıldı</option><option value="devam">Ödemeler Devam Ediyor</option><option value="tamamlandi">Tamamlandı / Teslim</option><option value="iptal">İptal</option></select></div>
+  <div class="fg"><label class="fl">Notlar</label><input type="text" class="fi" id="ms-not" placeholder="Taksit planı, özel şartlar..."></div>
+  <button class="btn bp bbl" onclick="musteriEkle()">Kaydet</button>
+  <button class="btn bo bbl mt8" style="margin-top:8px" onclick="closeM('msm')">İptal</button>
+</div></div></div>
+<div class="mov" id="htm"><div class="modal"><div class="mhndl"></div><div class="mtl">Hatırlatıcı Ekle</div><div class="mbd">
+  <div class="fg"><label class="fl">Başlık</label><input type="text" class="fi" id="ht-bas" placeholder="Ruhsat yenileme, hakediş vadesi..."></div>
+  <div class="fr"><div class="fg"><label class="fl">Tarih</label><input type="date" class="fi" id="ht-tarih"></div>
+  <div class="fg"><label class="fl">Öncelik</label><select class="fi" id="ht-onc"><option value="dusuk">Düşük</option><option value="orta" selected>Orta</option><option value="yuksek">Yüksek</option><option value="kritik">KRİTİK</option></select></div></div>
+  <div class="fg"><label class="fl">İlgili Proje</label><input type="text" class="fi" id="ht-prj" placeholder="Proje adı"></div>
+  <div class="fg"><label class="fl">Not</label><textarea class="fi" id="ht-not" placeholder="Detaylar..." rows="3"></textarea></div>
+  <button class="btn bp bbl" onclick="hatirlaticiEkle()">Kaydet</button>
+  <button class="btn bo bbl mt8" style="margin-top:8px" onclick="closeM('htm')">İptal</button>
+</div></div></div>
+<script>
+const S={kalemler:[],teklifler:[],hakSahipleri:[],projeler:[],muhataplar:[],notlar:[],hakodeme:[],ruhsatlar:[],stoklar:[],gunluk:[],fiyatlar:{'Demir/Çelik':{v:45000,b:'ton',k:'Kaba İnşaat'},'Beton C30':{v:4200,b:'m³',k:'Kaba İnşaat'},'Tuğla/Duvar':{v:850,b:'m²',k:'Kaba İnşaat'},'Kalıp/İskele':{v:350,b:'m²',k:'Kaba İnşaat'},'İşçilik Kaba':{v:1200,b:'m²',k:'Kaba İnşaat'},'Sıva/Alçı':{v:450,b:'m²',k:'İnce İşler'},'Seramik/Zemin':{v:600,b:'m²',k:'İnce İşler'},'Boya/Badana':{v:250,b:'m²',k:'İnce İşler'},'Kapı/Pencere':{v:8500,b:'adet',k:'İnce İşler'},'Elektrik Tesisatı':{v:650,b:'m²',k:'Tesisat'},'Su/Isıtma':{v:750,b:'m²',k:'Tesisat'},'Asansör':{v:450000,b:'adet',k:'Tesisat'}},kid:1,theme:'dark'};
+(()=>{try{const d=localStorage.getItem('knd_v5');if(d)Object.assign(S,JSON.parse(d));}catch(e){}})();
+function save(){try{localStorage.setItem('knd_v5',JSON.stringify(S));}catch(e){}}
+function toggleTheme(){S.theme=S.theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',S.theme);const b=document.getElementById('themeBtn');if(b)b.textContent=S.theme==='dark'?'☀ Aydınlık':'🌙 Karanlık';save();}
+document.documentElement.setAttribute('data-theme',S.theme);
+(()=>{const b=document.getElementById('themeBtn');if(b)b.textContent=S.theme==='dark'?'☀ Aydınlık':'🌙 Karanlık';})();
+const PAGES=['dash','arsa','maliyet','teklif','donusum','hakodeme','ruhsat','stok','projeler','gunluk','muhatap','fiyat','yatirim','kira','doviz','tapu','vergi','musteri','hatir','yedek','notlar','rapor'];
+function go(n){document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.nt').forEach(t=>t.classList.remove('on'));const pg=document.getElementById('pg-'+n);if(pg)pg.classList.add('on');const i=PAGES.indexOf(n);document.querySelectorAll('.nt')[i]?.classList.add('on');if(n==='dash')dashUpd();if(n==='donusum')renderHS();if(n==='projeler')renderPrj();if(n==='teklif')renderTekKarsi();if(n==='muhatap')renderMuhatap();if(n==='notlar')renderNotlar();if(n==='fiyat')renderFiyatPanel();if(n==='hakodeme')renderHK();if(n==='ruhsat')renderRH();if(n==='stok')renderSK();if(n==='gunluk')renderGL();if(n==='tapu')renderTapu();if(n==='musteri')renderMusteri();if(n==='hatir')renderHatir();if(n==='yedek')yedekOzet();}
+function si(id,btn){const p=btn.closest('.pg');p.querySelectorAll('.it').forEach(t=>t.classList.remove('on'));p.querySelectorAll('.ip').forEach(x=>x.classList.remove('on'));btn.classList.add('on');document.getElementById(id)?.classList.add('on');}
+(()=>{const now=new Date(),d=['PAZ','PZT','SAL','ÇAR','PER','CUM','CMT'],m=['OCA','ŞUB','MAR','NİS','MAY','HAZ','TEM','AĞU','EYL','EKİ','KAS','ARA'];const el=document.getElementById('hDate');if(el)el.innerHTML=d[now.getDay()]+'<br>'+now.getDate()+' '+m[now.getMonth()]+' '+now.getFullYear();})();
+function fmt(n){if(!n||isNaN(n))return '₺0';return '₺'+Math.round(n).toLocaleString('tr-TR');}
+function pct(n){return '%'+(isNaN(n)?'0':n.toFixed(1));}
+function v(id){return document.getElementById(id);}
+function vv(id){const e=v(id);return e?e.value:'';}
+function vn(id){return parseFloat(vv(id))||0;}
+function set(id,val){const e=v(id);if(e)e.textContent=val;}
+function toast(msg){const e=v('toast');if(!e)return;e.textContent=msg;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200);}
+function openM(id){v(id)?.classList.add('on');}
+function closeM(id){v(id)?.classList.remove('on');}
+document.querySelectorAll('.mov').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on');}));
+function arsaHesapla(){const m2=vn('a-m2');if(!m2){toast('Arsa m² giriniz');return;}const dop=vn('a-dop'),emsal=vn('a-emsal')||1,taks=vn('a-taks')||0.4,dm2=vn('a-dm2')||100,malM2=vn('a-mal-m2'),satM2=vn('a-sat-m2');const net=m2*(1-dop/100),ins=net*emsal,tab=net*taks,kat=tab>0?Math.floor(ins/tab):0;set('ar-net',Math.round(net).toLocaleString('tr-TR'));set('ar-ins',Math.round(ins).toLocaleString('tr-TR'));set('ar-tab',Math.round(tab).toLocaleString('tr-TR'));set('ar-kat',kat);set('ar-dai',Math.floor(ins/dm2));set('ar-brt',Math.round(ins*1.15).toLocaleString('tr-TR'));if(malM2>0){const topMal=ins*malM2;set('ar-mal-top',fmt(topMal));if(satM2>0){const topSat=ins*satM2,kar=topSat-topMal,marj=topSat>0?(kar/topSat)*100:0;set('ar-sat-top',fmt(topSat));set('ar-kar',fmt(kar));v('ar-kar').style.color=kar>=0?'var(--grn)':'var(--red)';set('ar-marj','%'+marj.toFixed(1));}else{set('ar-sat-top','—');set('ar-kar','—');set('ar-marj','—');}}else{set('ar-mal-top','—');set('ar-sat-top','—');set('ar-kar','—');set('ar-marj','—');}v('arsa-yorum').textContent=kat<=3?'Alçak katlı yapı. Bodrum/çatı katı değerlendirilebilir.':kat<=6?'Orta yükseklikte yapı. Asansör zorunlu. Bodrum otopark değer artırır.':'Yüksek katlı yapı. Statik proje ve zemin etüdü kritik.';v('arsa-res').style.display='block';}
+function getTotal(){return S.kalemler.reduce((s,k)=>s+(k.mkt*k.fiy),0);}
+function kalemEkle(){const ad=vv('mk-ad').trim();if(!ad){toast('Kalem adı giriniz');return;}S.kalemler.push({id:S.kid++,ad,mkt:vn('mk-mkt'),bir:vv('mk-bir'),fiy:vn('mk-fiy'),kat:vv('mk-kat')});save();renderKalemler();closeM('km');toast('✦ Kalem eklendi');['mk-ad','mk-mkt','mk-fiy'].forEach(id=>{const e=v(id);if(e)e.value='';});}
+function renderKalemler(){const c=v('kl');if(!c)return;if(!S.kalemler.length){c.innerHTML='<div class="empty" style="padding:12px 0"><p>+ Kalem butonuyla ekleyin</p></div>';malHes();return;}const grps={};S.kalemler.forEach(k=>{if(!grps[k.kat])grps[k.kat]=[];grps[k.kat].push(k);});let h='';for(const[cat,items]of Object.entries(grps)){h+=`<div class="kcat">${cat}</div>`;items.forEach(k=>{h+=`<div class="km" id="km-${k.id}"><div class="kmh"><span class="kmn">${k.ad}</span><div style="display:flex;align-items:center;gap:6px"><span class="kmt" id="kt-${k.id}">${fmt(k.mkt*k.fiy)}</span><button class="btn bd" onclick="kalemSil(${k.id})">✕</button></div></div><div class="kmr"><div><input type="number" class="ki" value="${k.mkt||''}" placeholder="0" inputmode="decimal" onchange="kalemUpd(${k.id},'mkt',this.value)"><div class="ku">${k.bir}</div></div><div style="color:var(--text-dim);text-align:center;font-size:14px">✕</div><div><input type="number" class="ki" value="${k.fiy||''}" placeholder="0" inputmode="decimal" onchange="kalemUpd(${k.id},'fiy',this.value)"><div class="ku">₺/${k.bir}</div></div></div></div>`;});}c.innerHTML=h;malHes();}
+function kalemUpd(id,f,val){const k=S.kalemler.find(x=>x.id===id);if(!k)return;k[f]=parseFloat(val)||0;const e=v('kt-'+id);if(e)e.textContent=fmt(k.mkt*k.fiy);save();malHes();}
+function kalemSil(id){S.kalemler=S.kalemler.filter(k=>k.id!==id);save();renderKalemler();toast('Kalem silindi');}
+function malHes(){const tot=getTotal(),m2=vn('m-m2'),dai=vn('m-dai'),r=v('m-res');if(!r)return;if(tot>0){r.style.display='block';set('mr-tot',fmt(tot));set('mr-m2',m2>0?fmt(tot/m2):'—');set('mr-m2-brt',m2>0?fmt(tot/(m2*1.15)):'—');set('mr-dai',dai>0?fmt(tot/dai):'—');}else r.style.display='none';}
+function karHes(){const mal=getTotal(),m2=vn('m-m2');let gel=vn('m-st');const sm2=vn('m-sm2');if(sm2>0&&m2>0)gel=sm2*m2;if(!gel){toast('Satış fiyatı giriniz');return;}if(!mal){toast('Önce maliyet kalemleri girin');return;}const kar=gel-mal,marj=(kar/gel)*100,bb=m2>0?mal/m2:0;v('kar-res').style.display='block';set('kr-gel',fmt(gel));set('kr-mal',fmt(mal));set('kr-kar',fmt(kar));v('kr-kar').className='rv '+(kar>=0?'gr':'re');set('kr-marj',pct(marj));set('kr-bb',fmt(bb));v('rmtr').style.display='block';let rp=0,rl='lo',bh='',rt='';if(marj>30){rp=18;rl='lo';bh='<span class="rdg s">✓ Güvenli</span><span class="rdg s">✓ Yüksek Marj</span>';rt='Kâr marjı güçlü. Maliyet %20 artsa bile kârlısınız.';}else if(marj>15){rp=44;rl='mi';bh='<span class="rdg w">⚠ Orta Risk</span><span class="rdg s">✓ Kârlı</span>';rt='Makul marj. Maliyet aşımlarına dikkatli olun.';}else if(marj>5){rp=67;rl='hi';bh='<span class="rdg d">✕ Yüksek Risk</span><span class="rdg w">⚠ İnce Marj</span>';rt='Kâr marjı çok ince. Beklenmedik artış zarar yaratabilir.';}else{rp=87;rl='hi';bh='<span class="rdg d">✕ Tehlikeli</span><span class="rdg d">✕ Zarar Riski</span>';rt='Bu proje mevcut fiyatlarla zarar riski taşıyor!';}v('rbr').style.width=rp+'%';v('rbr').className='rbf '+rl;v('rbdg').innerHTML=bh;set('rtx',rt);v('sc-wrap').style.display='block';const sc1=kar-(mal*.2),sc2=(gel*.9)-mal,sc3=(gel*.9)-(mal*1.2);[['sc1',sc1],['sc2',sc2],['sc3',sc3]].forEach(([id,val])=>{const e=v(id);if(!e)return;e.textContent=fmt(val);e.className='scv '+(val>=0?'p':'n');});dashUpd();}
+function tekAnaliz(){const tur=vv('t-tur'),deg=vn('t-deg'),m2=vn('t-m2'),sat=vn('t-sat'),piy=vn('t-piy');if(!deg){toast('Teklif değeri giriniz');return;}const gel=m2>0&&sat>0?m2*sat:0,mal=m2>0&&piy>0?m2*piy:0;let nk,vc,vt,ac;if(tur==='yuzde'){const sen=100-deg;nk=gel>0&&mal>0?(gel*sen/100)-mal:0;if(sen>=55){vc='m';vt='✓ Mantıklı';ac=`%${sen} payınız sektör ortalamasının üzerinde.`;}else if(sen>=45){vc='r';vt='⚠ Riskli';ac=`%${sen} payınız kabul edilebilir sınırda. Maliyet yönetimi kritik.`;}else{vc='z';vt='✕ Dikkat';ac=`%${sen} payınız düşük. Zarar riski var. Müzakere edin.`;}set('ta-mut','%'+deg);set('ta-sen','%'+sen);}else if(tur==='m2'){const tm=m2>0?m2*deg:0;nk=gel-tm;const marj=gel>0?(nk/gel)*100:0;if(marj>25){vc='m';vt='✓ Mantıklı';ac='m² birim fiyatı makul.';}else if(marj>10){vc='r';vt='⚠ Riskli';ac='Marj ince, dikkatli ilerleyin.';}else{vc='z';vt='✕ Dikkat';ac='Bu m² fiyatı zarar riski taşıyor.';}set('ta-mut',fmt(deg)+'/m²');set('ta-sen',gel?fmt(gel-tm):'-');}else{nk=gel-deg;const marj=gel>0?(nk/gel)*100:0;if(marj>25){vc='m';vt='✓ Mantıklı';ac='Götürme bedel makul.';}else if(marj>10){vc='r';vt='⚠ Riskli';ac='Götürme bedel riskli olabilir.';}else{vc='z';vt='✕ Dikkat';ac='Götürme bedel zarar riski taşıyor.';}set('ta-mut',fmt(deg)+'(GT)');set('ta-sen',gel?fmt(gel-deg):'-');}set('ta-mal',mal?fmt(mal):'-');set('ta-kar',nk?fmt(nk):'-');v('ta-kar').className='rv '+(nk>=0?'gr':'re');const ve=v('ta-vrd');ve.className='tkv '+vc;ve.textContent=vt;set('ta-ac',ac);v('t-res').style.display='block';window._lt={firma:vv('t-fir')||'Adsız',vc,vt,ac,mut:v('ta-mut').textContent,sen:v('ta-sen').textContent,mal:v('ta-mal').textContent,kar:v('ta-kar').textContent};}
+function tekKaydet(){if(!window._lt)return;S.teklifler.push(window._lt);save();renderTekKarsi();toast('✦ Teklif kaydedildi');}
+function renderTekKarsi(){const c=v('tk-list');if(!c)return;if(!S.teklifler.length){c.innerHTML='<div class="empty"><div class="ei">⚖</div><p>Teklif yok.</p></div>';return;}c.innerHTML=S.teklifler.map((t,i)=>`<div class="tkc ${t.vc==='m'?'tb':t.vc==='z'?'tx':''}"><div class="tkt"><span class="tknm">${t.firma}</span><div class="tkv ${t.vc}">${t.vt}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:9px 14px"><div><div style="font-family:'Cinzel',serif;font-size:7px;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px">Müteahhit</div><div style="font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600">${t.mut}</div></div><div><div style="font-family:'Cinzel',serif;font-size:7px;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px">Sana Kalan</div><div style="font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600">${t.sen}</div></div></div><div style="padding:0 14px 8px;font-family:'Crimson Pro',serif;font-size:11px;color:var(--text-dim);font-style:italic;border-top:1px solid var(--border);padding-top:7px">${t.ac}</div><div style="padding:0 14px 9px"><button class="btn bd bsm" onclick="tekSil(${i})">Sil</button></div></div>`).join('');}
+function tekSil(i){S.teklifler.splice(i,1);save();renderTekKarsi();toast('Silindi');}
+function hsEkle(){const ad=vv('hs-ad').trim(),hak=vn('hs-hak');if(!ad){toast('Ad giriniz');return;}if(!hak){toast('Hak tutarı giriniz');return;}S.hakSahipleri.push({id:Date.now(),ad,daire:vv('hs-dr'),m2:vn('hs-m2'),hakTutar:hak,odenen:vn('hs-od'),yeniDaire:vv('hs-yn'),notlar:vv('hs-nt')});save();renderHS();toast('✦ Hak sahibi kaydedildi');['hs-ad','hs-dr','hs-m2','hs-hak','hs-od','hs-yn','hs-nt'].forEach(id=>{const e=v(id);if(e)e.value='';});}
+function renderHS(){const c=v('hs-lc');if(!c)return;if(!S.hakSahipleri.length){c.innerHTML='<div class="empty"><div class="ei">🏛</div><p>Henüz hak sahibi eklenmedi.</p></div>';return;}c.innerHTML=S.hakSahipleri.map((h,i)=>{const kal=h.hakTutar-h.odenen,p=h.hakTutar>0?Math.min(100,(h.odenen/h.hakTutar)*100):0;return`<div class="hsc"><div class="hsh"><div><div class="hsnm">${h.ad}</div><div class="hsdr">${h.daire||''}${h.yeniDaire?' → '+h.yeniDaire:''}${h.m2?' · '+h.m2+' m²':''}</div></div><button class="btn bsm bp" onclick="hsPay(${i})">+ Ödeme</button></div><div class="hsmg"><div class="hsmc"><div class="hsmv to">${fmt(h.hakTutar)}</div><div class="hsmk">Toplam</div></div><div class="hsmc"><div class="hsmv rc">${fmt(h.odenen)}</div><div class="hsmk">Ödenen</div></div><div class="hsmc"><div class="hsmv rm">${fmt(kal)}</div><div class="hsmk">Kalan</div></div></div><div class="hspw"><div class="hspr"><span class="hspl">ÖDEME DURUMU</span><span class="hspp">${p.toFixed(0)}%</span></div><div class="hsbg"><div class="hsbf" style="width:${p}%"></div></div></div>${h.notlar?`<div style="padding:0 13px 8px;font-family:'Crimson Pro',serif;font-size:11px;color:var(--text-dim);font-style:italic;border-top:1px solid var(--border);padding-top:7px">${h.notlar}</div>`:''}<div style="padding:0 13px 9px"><button class="btn bd bsm" onclick="hsSil(${i})">Sil</button></div></div>`;}).join('');hsOzet();dashUpd();}
+function hsPay(i){const h=S.hakSahipleri[i];const m=parseFloat(prompt(`${h.ad} için ödeme miktarı (₺):`));if(isNaN(m)||m<=0)return;h.odenen+=m;save();renderHS();toast('✦ Ödeme kaydedildi');}
+function hsSil(i){if(!confirm('Silinsin mi?'))return;S.hakSahipleri.splice(i,1);save();renderHS();toast('Silindi');}
+function hsOzet(){const top=S.hakSahipleri.reduce((s,h)=>s+h.hakTutar,0),od=S.hakSahipleri.reduce((s,h)=>s+h.odenen,0),p=top>0?(od/top)*100:0;set('hso-s',S.hakSahipleri.length);set('hso-t',fmt(top));set('hso-o',fmt(od));set('hso-k',fmt(top-od));const pb=v('hs-pb');if(pb)pb.style.width=p+'%';set('hs-pc','%'+p.toFixed(1));}
+const HK_D={bekliyor:{l:'Bekliyor',c:'var(--org)'},kismen:{l:'Kısmen Ödendi',c:'var(--gold)'},odendi:{l:'Ödendi',c:'var(--grn)'},gecikti:{l:'GECİKTİ',c:'var(--red)'}};
+function hkEkle(){const fir=vv('hk-fir').trim();if(!fir){toast('Firma giriniz');return;}S.hakodeme.push({id:Date.now(),fir,is:vv('hk-is'),tutar:vn('hk-tut'),odenen:vn('hk-od'),vade:vv('hk-vade'),dur:vv('hk-dur'),not:vv('hk-nt')});save();closeM('hkm');renderHK();dashUpd();toast('✦ Hakediş kaydedildi');}
+function renderHK(){const c=v('hk-lc');if(!c)return;if(!S.hakodeme.length){c.innerHTML='<div class="empty"><div class="ei">🧾</div><p>Hakediş kaydı yok.</p></div>';return;}c.innerHTML=S.hakodeme.map((h,i)=>{const kal=h.tutar-h.odenen,d=HK_D[h.dur]||{l:h.dur,c:'var(--text-dim)'};return`<div class="hkc"><div class="hkh"><div><div class="hknm">${h.fir}</div><div style="font-size:9.5px;color:var(--text-dim);font-family:'Crimson Pro',serif;font-style:italic">${h.is||''}${h.vade?' · Vade: '+h.vade:''}</div></div><div style="display:flex;gap:6px;align-items:center"><span style="font-family:'Cinzel',serif;font-size:7px;letter-spacing:1px;padding:2px 8px;border-radius:12px;background:transparent;color:${d.c};border:1px solid ${d.c}44">${d.l}</span><button class="btn bd bsm" onclick="hkOdeme(${i})">+ Ödeme</button><button class="btn bd bsm" onclick="hkSil(${i})">✕</button></div></div><div class="hkmg"><div class="hkmc"><div class="hkmv" style="color:var(--gold)">${fmt(h.tutar)}</div><div class="hkmk">Hakediş</div></div><div class="hkmc"><div class="hkmv" style="color:var(--grn)">${fmt(h.odenen)}</div><div class="hkmk">Ödenen</div></div><div class="hkmc"><div class="hkmv" style="color:var(--red)">${fmt(kal)}</div><div class="hkmk">Kalan</div></div><div class="hkmc"><div class="hkmv" style="font-size:11px;color:var(--text-dim)">${h.not||'—'}</div><div class="hkmk">Not</div></div></div></div>`;}).join('');}
+function hkOdeme(i){const h=S.hakodeme[i];const m=parseFloat(prompt(`${h.fir} için ödeme miktarı (₺):`));if(isNaN(m)||m<=0)return;h.odenen+=m;if(h.odenen>=h.tutar)h.dur='odendi';else if(h.odenen>0)h.dur='kismen';save();renderHK();dashUpd();toast('✦ Ödeme kaydedildi');}
+function hkSil(i){S.hakodeme.splice(i,1);save();renderHK();toast('Silindi');}
+function hkOzet(){const top=S.hakodeme.reduce((s,h)=>s+h.tutar,0),od=S.hakodeme.reduce((s,h)=>s+h.odenen,0),gec=S.hakodeme.filter(h=>h.dur==='gecikti').length;set('hko-top',fmt(top));set('hko-od',fmt(od));set('hko-gec',gec);set('hko-kal',fmt(top-od));}
+const RH_ADIMLAR=['Proje Onayı','Yapı Ruhsatı','Temel Vizesi','Subasman Vizesi','Kat Vizesi','Çatı Vizesi','İskan Ruhsatı','Kadastro Tescil'];
+(()=>{const c=v('rh-adimlar');if(!c)return;c.innerHTML=RH_ADIMLAR.map((a,i)=>`<label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:13px;color:var(--text)"><input type="checkbox" id="rh-a-${i}" style="accent-color:var(--gold);width:16px;height:16px"> ${a}</label>`).join('');})();
+function rhEkle(){const ad=vv('rh-ad').trim();if(!ad){toast('Proje adı giriniz');return;}const adimlar=RH_ADIMLAR.map((a,i)=>({ad:a,done:v('rh-a-'+i)?.checked||false}));S.ruhsatlar.push({id:Date.now(),ad,ada:vv('rh-ada'),adimlar});save();closeM('rhm');renderRH();dashUpd();toast('✦ Ruhsat projesi eklendi');}
+function renderRH(){const c=v('rh-lc');if(!c)return;if(!S.ruhsatlar.length){c.innerHTML='<div class="empty"><div class="ei">📋</div><p>Ruhsat projesi eklenmedi.</p></div>';return;}c.innerHTML=S.ruhsatlar.map((r,ri)=>{const done=r.adimlar.filter(a=>a.done).length,total=r.adimlar.length,activeStep=r.adimlar.find(a=>!a.done);return`<div class="rhc"><div class="rhh"><div><div style="font-family:'Cinzel',serif;font-size:10px;font-weight:600;color:var(--gold);letter-spacing:1.5px">${r.ad}</div><div style="font-size:9.5px;color:var(--text-dim);font-family:'Crimson Pro',serif;font-style:italic">${r.ada||''} · ${done}/${total} tamamlandı</div></div><div style="display:flex;gap:6px"><button class="btn bsm bo" onclick="rhIlerle(${ri})">İlerlet</button><button class="btn bd bsm" onclick="rhSil(${ri})">✕</button></div></div><div class="rh-steps">${r.adimlar.map(a=>`<div class="rh-step"><div class="rh-dot ${a.done?'done':a===activeStep?'active':'wait'}"></div><div class="rh-snm" style="color:${a.done?'var(--grn)':a===activeStep?'var(--org)':'var(--text-dim)'}">${a.ad}</div><span style="font-size:10px;margin-left:auto">${a.done?'✓':'○'}</span></div>`).join('')}</div></div>`;}).join('');}
+function rhIlerle(ri){const r=S.ruhsatlar[ri];const step=r.adimlar.find(a=>!a.done);if(!step){toast('Tüm aşamalar tamamlandı!');return;}step.done=true;save();renderRH();toast('✦ Tamamlandı: '+step.ad);}
+function rhSil(i){if(!confirm('Silinsin mi?'))return;S.ruhsatlar.splice(i,1);save();renderRH();toast('Silindi');}
+function skEkle(){const ad=vv('sk-ad').trim();if(!ad){toast('Malzeme adı giriniz');return;}S.stoklar.push({id:Date.now(),ad,gel:vn('sk-gel'),kul:vn('sk-kul'),bir:vv('sk-bir'),fiy:vn('sk-fiy'),prj:vv('sk-prj'),trh:vv('sk-trh')||new Date().toLocaleDateString('tr-TR')});save();closeM('skm');renderSK();dashUpd();toast('✦ Stok kaydedildi');}
+function renderSK(){const c=v('sk-lc');if(!c)return;if(!S.stoklar.length){c.innerHTML='<div class="empty"><div class="ei">📦</div><p>Stok kaydı yok.</p></div>';return;}c.innerHTML=S.stoklar.map((s,i)=>{const stok=s.gel-s.kul,p2=s.gel>0?Math.max(0,(stok/s.gel)*100):0,bc=p2>50?'var(--grn)':p2>20?'var(--org)':'var(--red)';return`<div class="stk"><div class="stkh"><div><div style="font-family:'Cinzel',serif;font-size:9.5px;font-weight:600;color:var(--text);letter-spacing:1.5px">${s.ad}</div><div style="font-size:9.5px;color:var(--text-dim);font-family:'Crimson Pro',serif;font-style:italic">${s.prj||'—'} · ${s.trh}</div></div><button class="btn bd bsm" onclick="skSil(${i})">✕</button></div><div class="stkmg"><div class="stkmc"><div class="stkmv" style="color:var(--gold)">${s.gel} ${s.bir}</div><div class="stkmk">Gelen</div></div><div class="stkmc"><div class="stkmv" style="color:var(--text-dim)">${s.kul} ${s.bir}</div><div class="stkmk">Kullanılan</div></div><div class="stkmc"><div class="stkmv" style="color:${bc}">${stok} ${s.bir}</div><div class="stkmk">Stokta</div></div><div class="stkmc"><div class="stkmv" style="font-size:11px;color:var(--text-dim)">${s.fiy?fmt(s.gel*s.fiy):'—'}</div><div class="stkmk">Toplam ₺</div></div></div><div style="height:4px;background:var(--bg-input);border-radius:2px;overflow:hidden;margin:0 13px 10px"><div style="height:100%;width:${p2}%;background:${bc};border-radius:2px;transition:width .5s"></div></div></div>`;}).join('');}
+function skSil(i){S.stoklar.splice(i,1);save();renderSK();toast('Silindi');}
+function projeEkle(){const ad=vv('pm-ad').trim();if(!ad){toast('Proje adı giriniz');return;}S.projeler.push({id:Date.now(),ad,konum:vv('pm-loc'),durum:vv('pm-dur'),m2:vn('pm-m2'),butce:vn('pm-but'),bas:vv('pm-bas'),bit:vv('pm-bit'),not:vv('pm-nt')});save();closeM('pm');renderPrj();toast('✦ Proje eklendi');}
+function renderPrj(){const c=v('pj-list');if(!c)return;if(!S.projeler.length){c.innerHTML='<div class="empty"><div class="ei">🏗</div><p>Henüz proje eklenmedi.</p></div>';return;}const dl={pl:'Planlama',ac:'Aktif',dn:'Tamamlandı'};c.innerHTML=S.projeler.map((p,i)=>`<div class="pjc"><div class="pjch"><div><div class="pjnm">${p.ad}</div><div class="pjlc">${p.konum||'—'}</div>${p.not?`<div style="font-size:10px;color:var(--text-dim);margin-top:2px;font-family:'Crimson Pro',serif;font-style:italic">${p.not}</div>`:''}</div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><span class="sbg ${p.durum}">${dl[p.durum]||p.durum}</span><button class="btn bd bsm" onclick="prjSil(${i})">Sil</button></div></div><div class="pjmg"><div class="pjm"><div class="pjmv">${p.m2?p.m2.toLocaleString('tr-TR'):'—'}</div><div class="pjmk">m²</div></div><div class="pjm"><div class="pjmv">${p.butce?fmt(p.butce):'—'}</div><div class="pjmk">Bütçe</div></div><div class="pjm"><div class="pjmv">${p.bit||'—'}</div><div class="pjmk">Bitiş</div></div></div></div>`).join('');}
+function prjSil(i){if(!confirm('Silinsin mi?'))return;S.projeler.splice(i,1);save();renderPrj();toast('Silindi');}
+const GL_IC={yapi:'✦ Yapı İlerlemesi',sorun:'⚠ Sorun',teslimat:'📦 Teslimat',diger:'📝 Diğer'};
+function glEkle(){const ic=vv('gl-ic').trim();if(!ic){toast('Not giriniz');return;}S.gunluk.unshift({id:Date.now(),trh:vv('gl-trh')||new Date().toLocaleDateString('tr-TR'),prj:vv('gl-prj'),tur:vv('gl-tur'),ic});save();closeM('glm');renderGL();dashUpd();toast('✦ Kayıt eklendi');const e=v('gl-ic');if(e)e.value='';}
+function renderGL(){const c=v('gl-lc');if(!c)return;if(!S.gunluk.length){c.innerHTML='<div class="empty"><div class="ei">📓</div><p>Günlük kayıt yok.</p></div>';return;}c.innerHTML=S.gunluk.map((g,i)=>`<div class="glc"><div class="glh"><div><div class="glt">${g.trh}</div><div style="font-size:9.5px;color:var(--text-dim);font-family:'Crimson Pro',serif;font-style:italic">${g.prj||'—'}</div></div><button class="btn bd bsm" onclick="glSil(${i})">✕</button></div><div class="glb"><span class="gl-tag ${g.tur||'diger'}">${GL_IC[g.tur]||'📝 Kayıt'}</span><div style="font-family:'Crimson Pro',serif;font-size:12px;color:var(--text-dim);font-style:italic;line-height:1.5">${g.ic}</div></div></div>`).join('');}
+function glSil(i){S.gunluk.splice(i,1);save();renderGL();toast('Silindi');}
+const ROL_L={muteahhit:'Müteahhit',mimar:'Mimar/Müh.',belediye:'Belediye',noter:'Noter/Avukat',banka:'Banka',musteri:'Müşteri',tedarik:'Tedarikçi',diger:'Diğer'};
+const ROL_C={muteahhit:'mt',mimar:'mm',belediye:'bel',noter:'bel',banka:'bel',musteri:'mm',tedarik:'mt',diger:'not'};
+function muhatapEkle(){const ad=vv('mh-ad').trim();if(!ad){toast('Ad giriniz');return;}S.muhataplar.push({id:Date.now(),ad,rol:vv('mh-rol'),tel:vv('mh-tel'),mail:vv('mh-mail'),firma:vv('mh-firm'),proje:vv('mh-prj'),not:vv('mh-nt')});save();closeM('mhm');renderMuhatap();dashUpd();toast('✦ Muhatap eklendi');}
+function mhCard(m){const rl=ROL_L[m.rol]||m.rol,rc=ROL_C[m.rol]||'not';return`<div class="mhc"><div class="mhh"><div><div class="mhnm">${m.ad}</div>${m.firma?`<div class="mhrl">${m.firma}</div>`:''}</div><div style="display:flex;align-items:center;gap:7px"><span class="mhbdg ${rc}">${rl}</span><button class="btn bd bsm" onclick="mhSil(${S.muhataplar.indexOf(m)})">✕</button></div></div><div class="mhinfo"><div class="mhi"><div class="mhik">Telefon</div><div class="mhiv">${m.tel?`<a href="tel:${m.tel}" style="color:var(--gold);text-decoration:none">${m.tel}</a>`:'—'}</div></div><div class="mhi"><div class="mhik">E-posta</div><div class="mhiv">${m.mail?`<a href="mailto:${m.mail}" style="color:var(--gold);text-decoration:none;font-size:11px">${m.mail}</a>`:'—'}</div></div>${m.proje?`<div class="mhi"><div class="mhik">Proje</div><div class="mhiv">${m.proje}</div></div>`:''} ${m.not?`<div class="mhi full"><div class="mhik">Not</div><div class="mhiv" style="font-family:'Crimson Pro',serif;font-style:italic;color:var(--text-dim);font-size:11px">${m.not}</div></div>`:''}</div></div>`;}
+function renderMuhatap(){const a=S.muhataplar;const sets={'mh-hc':a,'mh-mc':a.filter(m=>m.rol==='muteahhit'),'mh-rc':a.filter(m=>['belediye','noter','banka'].includes(m.rol)),'mh-dc':a.filter(m=>!['muteahhit','belediye','noter','banka'].includes(m.rol))};for(const[cid,list]of Object.entries(sets)){const c=v(cid);if(!c)continue;c.innerHTML=list.length?list.map(m=>mhCard(m)).join(''):'<div class="empty"><div class="ei">👤</div><p>Bu kategoride muhatap yok.</p></div>';}}
+function mhSil(i){if(!confirm('Silinsin mi?'))return;S.muhataplar.splice(i,1);save();renderMuhatap();dashUpd();toast('Silindi');}
+function renderFiyatPanel(){const groups={kaba:[],ince:[],tesisat:[]};for(const[nm,fp]of Object.entries(S.fiyatlar)){const cat=fp.k==='Kaba İnşaat'?'kaba':fp.k==='İnce İşler'?'ince':'tesisat';groups[cat].push({nm,fp});}for(const[grp,items]of Object.entries(groups)){const c=v('fp-'+grp);if(!c)continue;c.innerHTML=items.map(({nm,fp})=>`<div class="fp"><div><div class="fpl">${nm}</div><div class="fps">${fp.b} başına</div></div><div><input type="number" class="fpi" id="fp-${nm.replace(/[^a-z0-9]/gi,'_')}" value="${fp.v}" inputmode="decimal"><div style="font-family:'Cinzel',serif;font-size:7px;color:var(--text-dim);text-align:right;margin-top:2px;letter-spacing:1px">₺/${fp.b}</div></div></div>`).join('');}}
+function fiyatKaydet(){for(const nm of Object.keys(S.fiyatlar)){const id='fp-'+nm.replace(/[^a-z0-9]/gi,'_');const e=v(id);if(e)S.fiyatlar[nm].v=parseFloat(e.value)||S.fiyatlar[nm].v;}save();toast('✦ Fiyatlar kaydedildi');}
+function yatirimHesapla(){const arsa=vn('yv-arsa'),ins=vn('yv-ins'),sat=vn('yv-sat'),yil=vn('yv-yil')||3,ek=vn('yv-ek')||0,altGet=vn('yv-get')||0,altTur=vv('yv-alt');if(!arsa||!ins){toast('Arsa ve inşaat maliyetini giriniz');return;}const topYat=arsa+ins,topMal=topYat*(1+ek/100),insKar=(sat||0)-topMal,insRoi=sat>0&&yil>0?((insKar/topMal)*100/yil):0;const altSon=topYat*Math.pow(1+altGet/100,yil),altKar=altSon-topYat;const altL={banka:'Vadeli Mevduat',enflasyon:'TÜFE Korumalı',dolar:'Dolar/Altın',kira:'Kira Geliri',ozel:'Özel Yatırım'};v('yv-res').style.display='block';set('yv-baslik','Toplam: '+fmt(topYat)+' · '+yil+' Yıl');set('yv-ik',fmt(insKar));v('yv-ik').className='yvv '+(insKar>=0?'g':'r');set('yv-iroi','%'+insRoi.toFixed(1)+'/yıl');v('yv-iroi').className='yvv '+(insRoi>=0?'g':'r');set('yv-ab',altL[altTur]||'Alternatif');set('yv-ak',fmt(altKar));v('yv-ak').className='yvv '+(altKar>=0?'g':'r');set('yv-aroi','%'+altGet.toFixed(1)+'/yıl');v('yv-aroi').className='yvv '+(altGet>=0?'g':'r');const diff=insKar-altKar,win=v('yv-win');if(!sat){win.textContent='Satış fiyatı girilmedi';win.style.color='var(--text-dim)';}else if(insKar>altKar){win.innerHTML='✦ İnşaat Projesi Daha Kârlı +'+fmt(diff);win.style.color='var(--grn)';}else if(altKar>insKar){win.innerHTML='✦ '+altL[altTur]+' Daha Kârlı +'+fmt(-diff);win.style.color='var(--org)';}else{win.textContent='Eşit getiri';win.style.color='var(--text-dim)';}set('yv-yorum',insKar>altKar?`İnşaat projesi ${yil} yılda ${fmt(diff)} daha fazla kazandırıyor.`:`${altL[altTur]} seçeneği ${yil} yılda ${fmt(-diff)} daha fazla getiri sağlıyor.`);}
+function kiraHesapla(){const val=vn('ki-val'),kira=vn('ki-kira'),m2=vn('ki-m2'),bos=vn('ki-bos')||0,gid=vn('ki-gid')||0,artis=vn('ki-artis')||25;if(!val||!kira){toast('Değer ve kira giriniz');return;}const yilBrut=kira*12,yilNet=kira*(12-bos)-gid,brutGet=(yilBrut/val)*100,netGet=(yilNet/val)*100,geri=netGet>0?100/netGet:0,m2k=m2>0?kira/m2:0;let bes=0,y=kira*12;for(let i=0;i<5;i++){bes+=y*(1-bos/12);y*=(1+artis/100);}bes-=gid*5;v('ki-res').style.display='block';set('kr-brut','%'+brutGet.toFixed(2));set('kr-net','%'+netGet.toFixed(2));set('kr-geri',geri.toFixed(1)+' yıl');set('kr-m2k',fmt(m2k)+'/m²');set('kr-yillik',fmt(yilNet));set('kr-5yil',fmt(bes));set('ki-yorum',netGet>5?`Güçlü kira getirisi. ${geri.toFixed(0)} yılda amorti eder.`:netGet>3?`Orta düzey getiri. Kira artışlarıyla değer kazanabilir.`:`Zayıf getiri. Kira düşük veya daire değeri yüksek.`);}
+function dovizHesapla(){const mik=vn('dv-mik'),bir=vv('dv-bir'),usd=vn('dv-usd'),eur=vn('dv-eur'),altin=vn('dv-altin');if(!mik){toast('Miktar giriniz');return;}let label='';if(bir==='usd'&&usd)label=mik.toLocaleString('tr-TR')+' USD = '+fmt(mik*usd);else if(bir==='eur'&&eur)label=mik.toLocaleString('tr-TR')+' EUR = '+fmt(mik*eur);else if(bir==='tl_usd'&&usd)label=fmt(mik)+' = '+(mik/usd).toFixed(2)+' USD';else if(bir==='tl_eur'&&eur)label=fmt(mik)+' = '+(mik/eur).toFixed(2)+' EUR';else if(bir==='altin'&&altin)label=mik+' gr altın = '+fmt(mik*altin);else if(bir==='tl_altin'&&altin)label=fmt(mik)+' = '+(mik/altin).toFixed(2)+' gram altın';else{toast('Önce kur bilgisi girin');return;}const r=v('dv-res');r.style.display='block';r.textContent=label;const s=v('dv-sub');s.style.display='block';s.textContent='USD: '+(usd||'?')+' TL | EUR: '+(eur||'?')+' TL | Altın: '+(altin||'?')+' TL/gr';}
+function malzemeKurHesapla(){const f=vn('dv-malf'),bir=vv('dv-malb'),m=vn('dv-malm')||1,usd=vn('dv-usd'),eur=vn('dv-eur');const kur=bir==='usd'?usd:eur;if(!kur){toast('Önce '+bir.toUpperCase()+' kurunu girin');return;}const birimTL=f*kur;set('dv-mrb',fmt(birimTL)+' / '+bir.toUpperCase());set('dv-mrt',fmt(birimTL*m));v('dv-malres').style.display='block';toast('✦ Hesaplandı');}
+const NI={genel:'📝',karar:'⚖️',tarih:'📅',risk:'⚠️'};
+const NC={genel:'var(--text-dim)',karar:'var(--gold)',tarih:'var(--grn)',risk:'var(--red)'};
+function notEkle(){const bas=vv('nt-bas').trim();if(!bas){toast('Başlık giriniz');return;}S.notlar=S.notlar||[];S.notlar.unshift({id:Date.now(),bas,tur:vv('nt-tur'),prj:vv('nt-prj'),trh:vv('nt-trh')||new Date().toLocaleDateString('tr-TR'),ic:vv('nt-ic')});save();renderNotlar();closeM('ntm');toast('✦ Not kaydedildi');['nt-bas','nt-prj','nt-ic'].forEach(id=>{const e=v(id);if(e)e.value='';});}
+function renderNotlar(){S.notlar=S.notlar||[];const sets={'nt-ac':S.notlar,'nt-kc':S.notlar.filter(n=>n.tur==='karar'),'nt-tc':S.notlar.filter(n=>n.tur==='tarih')};for(const[cid,list]of Object.entries(sets)){const c=v(cid);if(!c)continue;if(!list.length){c.innerHTML='<div class="empty"><div class="ei">📋</div><p>Not yok.</p></div>';continue;}c.innerHTML=list.map(n=>`<div class="nc"><div class="nch"><div style="display:flex;align-items:flex-start;gap:8px"><span style="font-size:14px;line-height:1">${NI[n.tur]||'📝'}</span><div><div class="nct" style="color:${NC[n.tur]||'var(--text-dim)'}">${n.bas}</div>${n.prj?`<div style="font-family:'Crimson Pro',serif;font-size:9.5px;color:var(--text-dim);font-style:italic">${n.prj}</div>`:''}</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px"><span style="font-family:'Cinzel',serif;font-size:7px;color:var(--text-dim);letter-spacing:1px">${n.trh}</span><button class="btn bd bsm" onclick="notSil(${n.id})">✕</button></div></div>${n.ic?`<div class="ncd">${n.ic}</div>`:''}</div>`).join('');}}
+function notSil(id){S.notlar=S.notlar.filter(n=>n.id!==id);save();renderNotlar();toast('Silindi');}
+function raporOlustur(){const bas=vv('rp-bas')||'Kandaloğlu İnşaat — Rapor',haz=vv('rp-haz')||'—';const mal=getTotal(),m2=vn('m-m2');let gel=vn('m-st');const sm2=vn('m-sm2');if(sm2>0&&m2>0)gel=sm2*m2;const kar=gel-mal,marj=gel>0?(kar/gel)*100:0,now=new Date().toLocaleDateString('tr-TR');let h=`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>${bas}</title><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Pro:wght@400&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box}body{background:#fff;color:#111;font-family:'Rajdhani',sans-serif;font-size:13px}@page{margin:16mm 14mm}@media print{.np{display:none!important}}.w{max-width:740px;margin:0 auto;padding:24px 18px}.rh{border-bottom:3px solid #C9A84C;padding-bottom:14px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-start}.rb2{font-family:'Cinzel',serif;font-size:18px;font-weight:700;color:#8B6914;letter-spacing:2px}.rs{font-family:'Cinzel',serif;font-size:7px;color:#aaa;letter-spacing:3px;text-transform:uppercase;margin-top:2px}.rm{text-align:right;font-family:'Cinzel',serif;font-size:8px;color:#888;line-height:1.7;letter-spacing:1px}.rt2{font-family:'Cinzel',serif;font-size:14px;font-weight:700;margin-bottom:3px}.rd{font-family:'Crimson Pro',serif;font-size:12px;color:#888;font-style:italic;margin-bottom:18px}.sec{margin-bottom:18px}.sh2{font-family:'Cinzel',serif;font-size:9px;font-weight:700;color:#8B6914;letter-spacing:3px;text-transform:uppercase;border-bottom:1px solid #E8C96A;padding-bottom:4px;margin-bottom:8px}.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:7px}.kc{background:#faf8f0;border:1px solid #E8C96A;border-radius:3px;padding:9px}.kl2{font-family:'Cinzel',serif;font-size:7px;color:#888;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}.kv{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;color:#8B6914}table{width:100%;border-collapse:collapse;margin-bottom:5px}th{font-family:'Cinzel',serif;font-size:7px;letter-spacing:1.5px;text-transform:uppercase;color:#888;text-align:left;padding:5px 6px;background:#faf8f0;border-bottom:1px solid #E8C96A}td{padding:5px 6px;border-bottom:1px solid #f0ece0;font-size:12px}tr:last-child td{border-bottom:none}.tr{text-align:right;font-family:'Rajdhani',sans-serif;font-weight:600}.tg{color:#8B6914;font-weight:700}.tgr{color:#4B8A5C;font-weight:700}.tre{color:#C44B3B;font-weight:700}.nc2{background:#fdfcf8;border-left:3px solid #C9A84C;padding:7px 10px;margin-bottom:6px}.nt2{font-family:'Cinzel',serif;font-size:8px;font-weight:600;color:#8B6914;letter-spacing:1px}.nb2{font-family:'Crimson Pro',serif;font-size:11px;color:#555;font-style:italic;margin-top:2px;line-height:1.5}.ft{border-top:1px solid #E8C96A;margin-top:24px;padding-top:9px;font-family:'Cinzel',serif;font-size:7px;color:#aaa;letter-spacing:1.5px;display:flex;justify-content:space-between}.pbtn{position:fixed;bottom:18px;right:18px;background:#C9A84C;color:#fff;border:none;padding:12px 20px;font-family:'Cinzel',serif;font-size:9.5px;font-weight:600;letter-spacing:2px;cursor:pointer;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.2)}</style></head><body><button class="pbtn np" onclick="window.print()">🖨 PDF KAYDET</button><div class="w"><div class="rh"><div><div class="rb2">KANDALOĞLU İNŞAAT</div><div class="rs">Proje Analiz Sistemi</div></div><div class="rm">Hazırlayan: ${haz}<br>Tarih: ${now}</div></div><div class="rt2">${bas}</div><div class="rd">Kandaloğlu İnşaat Analiz Sistemi tarafından otomatik oluşturulmuştur.</div><div class="sec"><div class="sh2">Genel Özet</div><div class="kg"><div class="kc"><div class="kl2">Toplam Maliyet</div><div class="kv">${fmt(mal)}</div></div><div class="kc"><div class="kl2">Net Kâr</div><div class="kv" style="color:${kar>=0?'#4B8A5C':'#C44B3B'}">${fmt(kar)}</div></div><div class="kc"><div class="kl2">Kâr Marjı</div><div class="kv">${pct(marj)}</div></div><div class="kc"><div class="kl2">m² Maliyeti</div><div class="kv">${m2>0?fmt(mal/m2):'—'}</div></div><div class="kc"><div class="kl2">Hak Sahibi</div><div class="kv">${S.hakSahipleri.length}</div></div><div class="kc"><div class="kl2">Muhatap</div><div class="kv">${S.muhataplar.length}</div></div></div></div>`;
+if(v('rp-mal')?.checked&&S.kalemler.length){let tot=0;h+=`<div class="sec"><div class="sh2">Maliyet Kalemleri</div><table><thead><tr><th>Kalem</th><th>Miktar</th><th>Birim</th><th>Birim Fiyat</th><th>Toplam</th></tr></thead><tbody>`;S.kalemler.forEach(k=>{const t=k.mkt*k.fiy;tot+=t;h+=`<tr><td>${k.ad}</td><td class="tr">${k.mkt}</td><td>${k.bir}</td><td class="tr">${fmt(k.fiy)}</td><td class="tr tg">${fmt(t)}</td></tr>`;});h+=`<tr style="background:#faf8f0"><td colspan="4" style="font-family:'Cinzel',serif;font-size:7.5px;color:#888">TOPLAM</td><td class="tr tg" style="font-size:14px">${fmt(tot)}</td></tr></tbody></table></div>`;}
+if(v('rp-kar')?.checked&&gel>0){const sc1=kar-(mal*.2),sc2=(gel*.9)-mal,sc3=(gel*.9)-(mal*1.2);h+=`<div class="sec"><div class="sh2">Kâr / Zarar & Senaryo</div><table><tbody><tr><td>Satış Geliri</td><td class="tr">${fmt(gel)}</td></tr><tr><td>Toplam Maliyet</td><td class="tr">${fmt(mal)}</td></tr><tr><td>Net Kâr</td><td class="tr ${kar>=0?'tgr':'tre'}">${fmt(kar)}</td></tr><tr><td>Kâr Marjı</td><td class="tr tg">${pct(marj)}</td></tr></tbody></table><table style="margin-top:7px"><thead><tr><th>Senaryo</th><th>Net Kâr</th><th>Durum</th></tr></thead><tbody><tr><td>Maliyet %20 artarsa</td><td class="tr">${fmt(sc1)}</td><td class="${sc1>=0?'tgr':'tre'}">${sc1>=0?'✓ Kârlı':'✕ Zarar'}</td></tr><tr><td>Satış %10 düşerse</td><td class="tr">${fmt(sc2)}</td><td class="${sc2>=0?'tgr':'tre'}">${sc2>=0?'✓ Kârlı':'✕ Zarar'}</td></tr><tr><td>Her ikisi birden</td><td class="tr">${fmt(sc3)}</td><td class="${sc3>=0?'tgr':'tre'}">${sc3>=0?'✓ Kârlı':'✕ Zarar'}</td></tr></tbody></table></div>`;}
+if(v('rp-tek')?.checked&&S.teklifler.length){h+=`<div class="sec"><div class="sh2">Müteahhit Teklifleri</div><table><thead><tr><th>Firma</th><th>Müteahhit</th><th>Sana Kalan</th><th>Değerlendirme</th></tr></thead><tbody>`;S.teklifler.forEach(t=>{h+=`<tr><td>${t.firma}</td><td class="tr">${t.mut}</td><td class="tr tg">${t.sen}</td><td class="${t.vc==='m'?'tgr':t.vc==='z'?'tre':''}">${t.vt}</td></tr>`;});h+=`</tbody></table></div>`;}
+if(v('rp-hs')?.checked&&S.hakSahipleri.length){const hTop=S.hakSahipleri.reduce((s,h)=>s+h.hakTutar,0),hOd=S.hakSahipleri.reduce((s,h)=>s+h.odenen,0);h+=`<div class="sec"><div class="sh2">Hak Sahipleri</div><table><thead><tr><th>Ad Soyad</th><th>Daire</th><th>Hak</th><th>Ödenen</th><th>Kalan</th></tr></thead><tbody>`;S.hakSahipleri.forEach(hs=>{h+=`<tr><td>${hs.ad}</td><td>${hs.daire||'—'}</td><td class="tr tg">${fmt(hs.hakTutar)}</td><td class="tr tgr">${fmt(hs.odenen)}</td><td class="tr tre">${fmt(hs.hakTutar-hs.odenen)}</td></tr>`;});h+=`<tr style="background:#faf8f0"><td colspan="2" style="font-family:'Cinzel',serif;font-size:7.5px;color:#888">TOPLAM</td><td class="tr tg">${fmt(hTop)}</td><td class="tr tgr">${fmt(hOd)}</td><td class="tr tre">${fmt(hTop-hOd)}</td></tr></tbody></table></div>`;}
+if(v('rp-hk')?.checked&&S.hakodeme.length){const hTop=S.hakodeme.reduce((s,h)=>s+h.tutar,0),hOd=S.hakodeme.reduce((s,h)=>s+h.odenen,0);h+=`<div class="sec"><div class="sh2">Hakediş Takibi</div><table><thead><tr><th>Firma</th><th>İş</th><th>Hakediş</th><th>Ödenen</th><th>Kalan</th><th>Durum</th></tr></thead><tbody>`;S.hakodeme.forEach(hk=>{h+=`<tr><td>${hk.fir}</td><td>${hk.is||'—'}</td><td class="tr tg">${fmt(hk.tutar)}</td><td class="tr tgr">${fmt(hk.odenen)}</td><td class="tr tre">${fmt(hk.tutar-hk.odenen)}</td><td>${hk.dur}</td></tr>`;});h+=`<tr style="background:#faf8f0"><td colspan="2" style="font-family:'Cinzel',serif;font-size:7.5px;color:#888">TOPLAM</td><td class="tr tg">${fmt(hTop)}</td><td class="tr tgr">${fmt(hOd)}</td><td class="tr tre">${fmt(hTop-hOd)}</td><td></td></tr></tbody></table></div>`;}
+if(v('rp-stk')?.checked&&S.stoklar.length){h+=`<div class="sec"><div class="sh2">Stok & Malzeme</div><table><thead><tr><th>Malzeme</th><th>Proje</th><th>Gelen</th><th>Kullanılan</th><th>Stokta</th></tr></thead><tbody>`;S.stoklar.forEach(s=>{h+=`<tr><td>${s.ad}</td><td>${s.prj||'—'}</td><td class="tr">${s.gel} ${s.bir}</td><td class="tr">${s.kul} ${s.bir}</td><td class="tr tg">${(s.gel-s.kul)} ${s.bir}</td></tr>`;});h+=`</tbody></table></div>`;}
+if(v('rp-mh')?.checked&&S.muhataplar.length){h+=`<div class="sec"><div class="sh2">Muhatap Rehberi</div><table><thead><tr><th>Ad / Firma</th><th>Rol</th><th>Telefon</th><th>Proje</th></tr></thead><tbody>`;S.muhataplar.forEach(m=>{h+=`<tr><td>${m.ad}${m.firma?' / '+m.firma:''}</td><td>${ROL_L[m.rol]||m.rol}</td><td>${m.tel||'—'}</td><td>${m.proje||'—'}</td></tr>`;});h+=`</tbody></table></div>`;}
+if(v('rp-not')?.checked&&S.notlar&&S.notlar.length){h+=`<div class="sec"><div class="sh2">Notlar & Kararlar</div>`;S.notlar.forEach(n=>{h+=`<div class="nc2"><div class="nt2">${NI[n.tur]||''} ${n.bas} · ${n.trh}</div>${n.ic?`<div class="nb2">${n.ic}</div>`:''}</div>`;});h+=`</div>`;}
+h+=`<div class="ft"><span>KANDALOĞLU İNŞAAT — GİZLİ & ŞİRKET İÇİ</span><span>${now}</span></div></div></body></html>`;const win=window.open('','_blank');win.document.write(h);win.document.close();setTimeout(()=>win.print(),600);toast('✦ Rapor hazırlandı');}
+function dashUpd(){const mal=getTotal(),m2=vn('m-m2');let gel=vn('m-st');const sm2=vn('m-sm2');if(sm2>0&&m2>0)gel=sm2*m2;const kar=gel-mal,marj=gel>0?(kar/gel)*100:0;const hsTot=S.hakSahipleri.reduce((s,h)=>s+h.hakTutar,0),hsOd=S.hakSahipleri.reduce((s,h)=>s+h.odenen,0);const hkKal=S.hakodeme.reduce((s,h)=>s+h.tutar-h.odenen,0);const activeRH=S.ruhsatlar.flatMap(r=>r.adimlar).find(a=>!a.done)?.ad||'—';set('d-mal',fmt(mal));set('d-kar',fmt(kar));set('d-m2',m2>0&&mal>0?fmt(mal/m2):'₺0');set('d-marj',pct(marj));set('d-hs',S.hakSahipleri.length);set('d-kal',fmt(hsTot-hsOd));set('d-hk',fmt(hkKal));set('d-prj',S.projeler.filter(p=>p.durum==='ac').length);set('d-stk',S.stoklar.length);set('d-muh',S.muhataplar.length);set('d-gl',S.gunluk.length);set('d-rh',activeRH);}
+
+// ═══ TAPU ═══
+function tapuEkle(){const sahip=vv('tp-sahip').trim();if(!sahip){toast('Tapu sahibi giriniz');return;}S.tapular=S.tapular||[];S.tapular.push({id:Date.now(),sahip,ada:vv('tp-ada'),m2:vn('tp-m2'),tur:vv('tp-tur'),dur:vv('tp-dur'),bedel:vn('tp-bedel'),ipotek:vn('tp-ipotek'),tarih:vv('tp-tarih'),devir:vv('tp-devir'),not:vv('tp-not')});save();closeM('tpm');renderTapu();toast('✦ Tapu kaydedildi');['tp-sahip','tp-ada','tp-m2','tp-bedel','tp-ipotek','tp-tarih','tp-devir','tp-not'].forEach(id=>{const e=v(id);if(e)e.value='';});}
+function renderTapu(){S.tapular=S.tapular||[];const c=v('tp-lc');if(!c)return;if(!S.tapular.length){c.innerHTML='<div class="empty"><div class="ei">📜</div><p>Tapu kaydı eklenmedi.</p></div>';return;}const durLabel={temiz:'✓ Temiz',ipotekli:'⚠ İpotekli',hacizli:'✕ Hacizli',devir:'→ Devir Sürecinde'};const durColor={temiz:'var(--grn)',ipotekli:'var(--org)',hacizli:'var(--red)',devir:'var(--gold)'};const turLabel={arsa:'Arsa',bina:'Bina',kat:'Kat Mülkiyeti',irtifak:'İrtifak Hakkı'};c.innerHTML=S.tapular.map((t,i)=>`<div class="hkc"><div class="hkh"><div><div class="hknm">${t.sahip}</div><div style="font-size:9.5px;color:var(--text-dim);font-family:'Crimson Pro',serif;font-style:italic">${turLabel[t.tur]||t.tur}${t.ada?' · Ada/Parsel: '+t.ada:''}${t.m2?' · '+t.m2+' m²':''}</div></div><div style="display:flex;gap:6px;align-items:center"><span style="font-family:'Cinzel',serif;font-size:7px;letter-spacing:1px;padding:2px 8px;border-radius:12px;border:1px solid ${durColor[t.dur]}44;color:${durColor[t.dur]}">${durLabel[t.dur]||t.dur}</span><button class="btn bd bsm" onclick="tapuSil(${i})">✕</button></div></div><div class="hkmg"><div class="hkmc"><div class="hkmv" style="color:var(--gold)">${t.bedel?fmt(t.bedel):'—'}</div><div class="hkmk">Bedel</div></div><div class="hkmc"><div class="hkmv" style="color:var(--red)">${t.ipotek?fmt(t.ipotek):'—'}</div><div class="hkmk">İpotek</div></div><div class="hkmc"><div class="hkmv" style="font-size:11px;color:var(--text-dim)">${t.tarih||'—'}</div><div class="hkmk">Tapu Tarihi</div></div><div class="hkmc"><div class="hkmv" style="font-size:11px;color:var(--gold)">${t.devir||'—'}</div><div class="hkmk">Devir Tarihi</div></div></div>${t.not?`<div style="padding:7px 13px;font-family:'Crimson Pro',serif;font-size:11px;color:var(--text-dim);font-style:italic;border-top:1px solid var(--border)">${t.not}</div>`:''}</div>`).join('');}
+function tapuSil(i){if(!confirm('Silinsin mi?'))return;S.tapular.splice(i,1);save();renderTapu();toast('Silindi');}
+
+// ═══ VERGİ ═══
+function vergiHesapla(){const gelir=vn('vg-gelir'),maliyet=vn('vg-maliyet'),isci=vn('vg-isci'),maas=vn('vg-maas'),sure=vn('vg-sure'),kdvOran=vn('vg-kdv');if(!gelir){toast('Satış geliri giriniz');return;}const kar=gelir-maliyet;const kdv=gelir*(kdvOran/100);const stopaj=gelir*0.03;const gelirVergisi=kar>0?kar*0.22:0;const sgkIsci=isci>0&&maas>0&&sure>0?isci*maas*sure*0.205:0;const toplamVergi=kdv+stopaj+gelirVergisi+sgkIsci;const netKar=kar-toplamVergi;v('vg-res').style.display='block';set('vg-r-kdv',fmt(kdv)+' (%'+kdvOran+')');set('vg-r-stop',fmt(stopaj)+' (%3)');set('vg-r-gelirv',fmt(gelirVergisi)+' (%22 tahmini)');set('vg-r-sgk',sgkIsci>0?fmt(sgkIsci):'İşçi bilgisi girilmedi');set('vg-r-top',fmt(toplamVergi));set('vg-r-net',fmt(netKar));v('vg-r-net').className='rv lg '+(netKar>=0?'':'re');}
+
+// ═══ MÜŞTERİ / ALICI ═══
+function musteriEkle(){const ad=vv('ms-ad').trim();if(!ad){toast('Alıcı adı giriniz');return;}S.musteriler=S.musteriler||[];S.musteriler.push({id:Date.now(),ad,tel:vv('ms-tel'),daire:vv('ms-daire'),m2:vn('ms-m2'),fiyat:vn('ms-fiyat'),onOdeme:vn('ms-on'),sozlesme:vv('ms-sozlesme'),teslim:vv('ms-teslim'),dur:vv('ms-dur'),not:vv('ms-not')});save();closeM('msm');renderMusteri();toast('✦ Alıcı kaydedildi');['ms-ad','ms-tel','ms-daire','ms-m2','ms-fiyat','ms-on','ms-sozlesme','ms-teslim','ms-not'].forEach(id=>{const e=v(id);if(e)e.value='';});}
+function renderMusteri(){S.musteriler=S.musteriler||[];const c=v('ms-lc');if(!c)return;if(!S.musteriler.length){c.innerHTML='<div class="empty"><div class="ei">🏠</div><p>Alıcı kaydı eklenmedi.</p></div>';return;}const durL={sozlesme:'Sözleşme',devam:'Ödeme Devam',tamamlandi:'✓ Teslim Edildi',iptal:'✕ İptal'};const durC={sozlesme:'var(--gold)',devam:'var(--org)',tamamlandi:'var(--grn)',iptal:'var(--red)'};c.innerHTML=S.musteriler.map((m,i)=>{const kalan=m.fiyat-m.onOdeme,p=m.fiyat>0?Math.min(100,(m.onOdeme/m.fiyat)*100):0;return`<div class="hkc"><div class="hkh"><div><div class="hknm">${m.ad}</div><div style="font-size:9.5px;color:var(--text-dim);font-family:'Crimson Pro',serif;font-style:italic">${m.daire||'—'}${m.m2?' · '+m.m2+' m²':''}${m.tel?' · '+m.tel:''}</div></div><div style="display:flex;gap:6px;align-items:center"><span style="font-family:'Cinzel',serif;font-size:7px;letter-spacing:1px;padding:2px 8px;border-radius:12px;border:1px solid ${durC[m.dur]}44;color:${durC[m.dur]}">${durL[m.dur]||m.dur}</span><button class="btn bsm bp" onclick="musteriOdeme(${i})">+ Ödeme</button><button class="btn bd bsm" onclick="musteriSil(${i})">✕</button></div></div><div class="hkmg"><div class="hkmc"><div class="hkmv" style="color:var(--gold)">${fmt(m.fiyat)}</div><div class="hkmk">Satış Fiyatı</div></div><div class="hkmc"><div class="hkmv" style="color:var(--grn)">${fmt(m.onOdeme)}</div><div class="hkmk">Tahsilat</div></div><div class="hkmc"><div class="hkmv" style="color:var(--red)">${fmt(kalan)}</div><div class="hkmk">Kalan</div></div><div class="hkmc"><div class="hkmv" style="font-size:11px;color:var(--text-dim)">${m.teslim||'—'}</div><div class="hkmk">Teslim</div></div></div><div class="hspw"><div class="hspr"><span class="hspl">TAHSİLAT</span><span class="hspp">${p.toFixed(0)}%</span></div><div class="hsbg"><div class="hsbf" style="width:${p}%"></div></div></div>${m.not?`<div style="padding:0 13px 8px;font-family:'Crimson Pro',serif;font-size:11px;color:var(--text-dim);font-style:italic;border-top:1px solid var(--border);padding-top:7px">${m.not}</div>`:''}</div>`;}).join('');}
+function musteriOdeme(i){const m=S.musteriler[i];const od=parseFloat(prompt(`${m.ad} için ödeme miktarı (₺):`));if(isNaN(od)||od<=0)return;m.onOdeme+=od;if(m.onOdeme>=m.fiyat)m.dur='tamamlandi';else if(m.onOdeme>0)m.dur='devam';save();renderMusteri();toast('✦ Ödeme kaydedildi');}
+function musteriSil(i){if(!confirm('Silinsin mi?'))return;S.musteriler.splice(i,1);save();renderMusteri();toast('Silindi');}
+function musteriOzet(){S.musteriler=S.musteriler||[];const top=S.musteriler.reduce((s,m)=>s+m.fiyat,0),tah=S.musteriler.reduce((s,m)=>s+m.onOdeme,0);set('mso-say',S.musteriler.length);set('mso-top',fmt(top));set('mso-tah',fmt(tah));set('mso-kal',fmt(top-tah));}
+
+// ═══ HATIRLATICI ═══
+const HT_ONC={dusuk:{l:'Düşük',c:'var(--text-dim)'},orta:{l:'Orta',c:'var(--gold)'},yuksek:{l:'Yüksek',c:'var(--org)'},kritik:{l:'KRİTİK',c:'var(--red)'}};
+function hatirlaticiEkle(){const bas=vv('ht-bas').trim();if(!bas){toast('Başlık giriniz');return;}S.hatirlaticilar=S.hatirlaticilar||[];S.hatirlaticilar.push({id:Date.now(),bas,tarih:vv('ht-tarih'),onc:vv('ht-onc'),prj:vv('ht-prj'),not:vv('ht-not'),done:false});save();closeM('htm');renderHatir();toast('✦ Hatırlatıcı eklendi');['ht-bas','ht-tarih','ht-prj','ht-not'].forEach(id=>{const e=v(id);if(e)e.value='';});}
+function renderHatir(){S.hatirlaticilar=S.hatirlaticilar||[];const c=v('ht-lc');if(!c)return;if(!S.hatirlaticilar.length){c.innerHTML='<div class="empty"><div class="ei">🔔</div><p>Henüz hatırlatıcı eklenmedi.</p></div>';return;}const now=new Date();const sorted=[...S.hatirlaticilar].sort((a,b)=>new Date(a.tarih)-new Date(b.tarih));c.innerHTML=sorted.map((h,i)=>{const idx=S.hatirlaticilar.indexOf(h);const d=HT_ONC[h.onc]||{l:h.onc,c:'var(--gold)'};const tarihDate=h.tarih?new Date(h.tarih):null;const gecti=tarihDate&&tarihDate<now&&!h.done;const bugun=tarihDate&&tarihDate.toDateString()===now.toDateString();return`<div class="hkc" style="opacity:${h.done?0.5:1}"><div class="hkh"><div><div class="hknm" style="text-decoration:${h.done?'line-through':'none'}">${h.bas}</div><div style="font-size:9.5px;color:var(--text-dim);font-family:'Crimson Pro',serif;font-style:italic">${h.prj?h.prj+' · ':''}${h.tarih||'Tarih yok'}${gecti?' · ⚠ GEÇTİ':''}${bugun?' · BUGÜN!':''}</div></div><div style="display:flex;gap:6px;align-items:center"><span style="font-family:'Cinzel',serif;font-size:7px;letter-spacing:1px;padding:2px 8px;border-radius:12px;border:1px solid ${d.c}44;color:${d.c}">${d.l}</span>${!h.done?`<button class="btn bsm" style="background:rgba(109,191,126,.15);border:1px solid rgba(109,191,126,.3);color:var(--grn);font-family:'Cinzel',serif;font-size:7px;letter-spacing:1px;padding:4px 9px;border-radius:4px;cursor:pointer" onclick="hatirTamamla(${idx})">✓</button>`:'<span style="font-family:\'Cinzel\',serif;font-size:7px;color:var(--grn)">✓ Tamam</span>'}<button class="btn bd bsm" onclick="hatirSil(${idx})">✕</button></div></div>${h.not?`<div style="padding:7px 13px;font-family:'Crimson Pro',serif;font-size:11px;color:var(--text-dim);font-style:italic;border-top:1px solid var(--border)">${h.not}</div>`:''}</div>`;}).join('');}
+function hatirTamamla(i){S.hatirlaticilar[i].done=true;save();renderHatir();toast('✦ Tamamlandı');}
+function hatirSil(i){S.hatirlaticilar.splice(i,1);save();renderHatir();toast('Silindi');}
+function hatirKontrol(){S.hatirlaticilar=S.hatirlaticilar||[];const now=new Date();const bugun=S.hatirlaticilar.filter(h=>!h.done&&h.tarih&&new Date(h.tarih).toDateString()===now.toDateString());const gecmis=S.hatirlaticilar.filter(h=>!h.done&&h.tarih&&new Date(h.tarih)<now&&new Date(h.tarih).toDateString()!==now.toDateString());if(bugun.length>0)toast('🔔 BUGÜN: '+bugun[0].bas+(bugun.length>1?' ve '+(bugun.length-1)+' daha':''));else if(gecmis.length>0)toast('⚠ '+gecmis.length+' hatırlatıcı geçti!');}
+
+// ═══ YEDEKLEME ═══
+function veriDisaAktar(){const data=JSON.stringify(S,null,2);const blob=new Blob([data],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='kandaloglu_yedek_'+new Date().toLocaleDateString('tr-TR').replace(/\./g,'-')+'.json';a.click();URL.revokeObjectURL(url);toast('✦ Yedek indirildi');}
+function veriIceAktar(input){const file=input.files[0];if(!file)return;const reader=new FileReader();reader.onload=e=>{try{const data=JSON.parse(e.target.result);if(!confirm('Mevcut tüm veriler silinecek ve yedek yüklenecek. Emin misiniz?'))return;Object.assign(S,data);save();renderKalemler();renderHS();renderPrj();renderTekKarsi();renderMuhatap();renderNotlar();renderFiyatPanel();renderHK();renderRH();renderSK();renderGL();renderTapu();renderMusteri();renderHatir();yedekOzet();dashUpd();const msg=v('yd-msg');if(msg){msg.style.display='block';msg.textContent='✦ Yedek başarıyla yüklendi!';}toast('✦ Veri yüklendi');}catch(err){toast('Hata: Geçersiz dosya');}};reader.readAsText(file);}
+function veriSifirla(){if(!confirm('TÜM VERİLER SİLİNECEK! Bu işlem geri alınamaz. Emin misiniz?'))return;if(!confirm('Son kez onaylıyın: Tüm veriler kalıcı olarak silinsin mi?'))return;localStorage.removeItem('knd_v5');location.reload();}
+function yedekOzet(){const items=[['Maliyet Kalemi',S.kalemler?.length||0],['Proje',S.projeler?.length||0],['Hak Sahibi',S.hakSahipleri?.length||0],['Hakediş',S.hakodeme?.length||0],['Ruhsat',S.ruhsatlar?.length||0],['Stok Kalemi',S.stoklar?.length||0],['Muhatap',S.muhataplar?.length||0],['Teklif',S.teklifler?.length||0],['Tapu',S.tapular?.length||0],['Alıcı',S.musteriler?.length||0],['Not',S.notlar?.length||0],['Hatırlatıcı',S.hatirlaticilar?.length||0]];const c=v('yd-ozet');if(!c)return;c.innerHTML=items.map(([k,n])=>`<div style="background:var(--bg-input);border:1px solid var(--border);border-radius:4px;padding:10px;text-align:center"><div style="font-family:'Cinzel',serif;font-size:7px;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase;margin-bottom:4px">${k}</div><div style="font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:700;color:var(--gold)">${n}</div></div>`).join('');}
+
+renderKalemler();renderHS();renderPrj();renderTekKarsi();renderMuhatap();renderNotlar();renderFiyatPanel();renderHK();renderRH();renderSK();renderGL();renderTapu();renderMusteri();renderHatir();yedekOzet();dashUpd();setTimeout(hatirKontrol,1500);
+</script>
+</body>
+</html>
